@@ -667,6 +667,11 @@
   font-size: 13px;
 }
 
+.ca-remediation__rag ul {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+}
+
 .ca-remediation__button {
   font-size: 14px;
   padding: 9px 18px;

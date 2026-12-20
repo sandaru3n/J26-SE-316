@@ -119,6 +119,23 @@ export default function RemediationSuggestion({ findingId }) {
             </p>
           )}
 
+          {suggestion.llm_metadata?.rag_patterns?.length > 0 && (
+            <div className="ca-remediation__rag">
+              <h5>Retrieved fix patterns</h5>
+              <ul>
+                {suggestion.llm_metadata.rag_patterns.map((pattern) => (
+                  <li key={pattern.pattern_id}>
+                    {pattern.cwe || 'CWE not recorded'}
+                    {' · '}
+                    {pattern.cve || 'CVE not recorded'}
+                    {' · score '}
+                    {typeof pattern.score === 'number' ? pattern.score.toFixed(3) : 'n/a'}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {!needsContext && (
             <PatchValidation
               key={suggestion.remediation_id}
