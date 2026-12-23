@@ -82,7 +82,7 @@ export async function analyzePostStream(input, onStep) {
   }
 }
 
-/** POST C3 /api/v1/social/fetch-post — post text, embedded URL and image of a public Reddit, Facebook or Pinterest post. */
+/** POST C3 /api/v1/social/fetch-post — post text, embedded URL and image of a public Reddit, Facebook, Pinterest or X post. */
 export function fetchSocialPost(url) {
   return request('/api/v1/social/fetch-post', {
     method: 'POST',

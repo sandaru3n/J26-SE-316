@@ -18,6 +18,7 @@ from app.schemas.pipeline_schema import ApiErrorResponse
 from app.services.facebook_fetcher import fetch_facebook_post, is_facebook_url
 from app.services.pinterest_fetcher import fetch_pinterest_pin, is_pinterest_url
 from app.services.reddit_fetcher import fetch_reddit_post
+from app.services.x_fetcher import fetch_x_post, is_x_url
 from app.services.social_analysis_service import PLATFORMS, SocialAnalysisService, dataset_overview, model_results
 
 logger = logging.getLogger(__name__)
@@ -98,12 +99,14 @@ class FetchPostRequest(BaseModel):
 
 @router.post("/fetch-post", responses={status: {"model": ApiErrorResponse} for status in (400, 422, 502)})
 def fetch_post(request: Request, body: FetchPostRequest) -> dict[str, Any]:
-    """Extract post text, embedded URL and image from a public Reddit, Facebook or Pinterest post URL."""
+    """Extract post text, embedded URL and image from a public Reddit, Facebook, Pinterest or X post URL."""
     settings = get_social_service(request).settings
     if is_facebook_url(body.url):
         return fetch_facebook_post(body.url, settings)
     if is_pinterest_url(body.url):
         return fetch_pinterest_pin(body.url, settings)
+    if is_x_url(body.url):
+        return fetch_x_post(body.url, settings)
     return fetch_reddit_post(body.url, settings)
 
 
