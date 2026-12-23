@@ -24,6 +24,7 @@ SOCIAL_MEDIA_DOMAINS = frozenset({
     "instagram.com", "threads.net", "x.com", "twitter.com",
     "tiktok.com", "linkedin.com", "youtube.com", "youtu.be",
     "reddit.com", "redd.it", "whatsapp.com", "wa.me", "t.me", "telegram.org", "telegram.me",
+    "pinterest.com", "pin.it", "pinimg.com",
 })
 _LOCAL_NAMES = (".localhost", ".local", ".internal", ".home.arpa", ".lan")
 
@@ -50,7 +51,10 @@ class HostDecision:
 
 
 def is_social_media_host(host: str) -> bool:
-    return any(host == domain or host.endswith("." + domain) for domain in SOCIAL_MEDIA_DOMAINS)
+    if any(host == domain or host.endswith("." + domain) for domain in SOCIAL_MEDIA_DOMAINS):
+        return True
+    labels = host.split(".")
+    return "pinterest" in labels[:-1]
 
 
 class UrlSafetyPolicy:

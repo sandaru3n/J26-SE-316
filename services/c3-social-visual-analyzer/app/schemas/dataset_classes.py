@@ -99,6 +99,7 @@ class Platform(str, Enum):
     TELEGRAM = "telegram"
     WHATSAPP = "whatsapp"
     REDDIT = "reddit"
+    PINTEREST = "pinterest"
     WEBSITE = "website"
     OTHER = "other"
     UNKNOWN = "unknown"

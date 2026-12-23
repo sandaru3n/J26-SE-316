@@ -378,7 +378,7 @@ python scripts\<name>.py --help   # every script documents its flags
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/health` | Service health |
-| POST | `/api/v1/social/fetch-post` | Extract text, image and link from a public Facebook or Reddit post URL |
+| POST | `/api/v1/social/fetch-post` | Extract text, image and link from a public Facebook, Reddit or Pinterest post URL |
 | POST | `/api/v1/social/analyze` | Analyze a post (multipart: `platform`, `post_text`, `embedded_url`, `image`) |
 | POST | `/api/v1/social/analyze/stream` | Same analysis, streamed step by step (NDJSON) |
 | GET | `/api/v1/social/platforms` | Supported platforms |

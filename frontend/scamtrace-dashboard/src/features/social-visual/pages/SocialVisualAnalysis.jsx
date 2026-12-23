@@ -24,7 +24,7 @@ const TABS = [
   { id: 'dataset', label: 'Dataset', icon: Database },
   { id: 'models', label: 'Model Results', icon: BarChart3 },
 ]
-const PLATFORMS = ['facebook', 'instagram', 'x', 'tiktok', 'whatsapp', 'telegram', 'reddit', 'linkedin', 'youtube', 'other']
+const PLATFORMS = ['facebook', 'instagram', 'x', 'tiktok', 'whatsapp', 'telegram', 'reddit', 'pinterest', 'linkedin', 'youtube', 'other']
 const RESULT_SECTIONS = [
   ['summary', 'Summary'], ['category', 'Category'], ['input', 'Input'], ['ocr', 'OCR'], ['text', 'Text'],
   ['brand', 'Brand'], ['logos', 'Logos'], ['destination', 'Destination'], ['visual', 'Visual'],
@@ -178,14 +178,14 @@ export default function SocialVisualAnalysis() {
                 </span>
                 <div>
                   <h2 className="font-manrope text-lg font-semibold text-st-navy">Fetch a Social Post</h2>
-                  <p className="text-xs text-st-muted">Paste a public Reddit or Facebook post URL to extract its details for preview.</p>
+                  <p className="text-xs text-st-muted">Paste a public Reddit, Facebook or Pinterest pin URL to extract its details for preview.</p>
                 </div>
               </div>
               <label className="block">
-                <span className={labelClass}>Social post URL (Reddit or Facebook)</span>
+                <span className={labelClass}>Social post URL (Reddit, Facebook or Pinterest)</span>
                 <div className="mt-1 flex flex-col sm:flex-row gap-3">
                   <input type="text" value={postUrl} onChange={(e) => setPostUrl(e.target.value)}
-                         placeholder="https://www.reddit.com/r/Scams/comments/... or https://www.facebook.com/<page>/posts/..."
+                         placeholder="https://www.pinterest.com/pin/... or https://www.reddit.com/r/Scams/comments/... or https://www.facebook.com/<page>/posts/..."
                          className={`flex-1 font-mono ${inputClass}`} />
                   <button type="submit" disabled={busy || !postUrl.trim()} className={primaryButton}>
                     {fetching ? <Loader2 className="w-4 h-4 animate-spin" /> : <DownloadCloud className="w-4 h-4" />} Fetch
@@ -194,7 +194,7 @@ export default function SocialVisualAnalysis() {
               </label>
               <p className="text-[11px] text-st-muted">
                 {fetching ? 'Opening the post and extracting its text, embedded URL and image…'
-                  : 'Extracts the post text, embedded URL and image for preview. Facebook works only for public posts visible without login.'}
+                  : 'Extracts the post text, embedded URL and image for preview. Facebook and Pinterest work only for public posts visible without login.'}
               </p>
             </form>
 
