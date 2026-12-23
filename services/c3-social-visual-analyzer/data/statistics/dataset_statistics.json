@@ -1,38 +1,38 @@
 {
   "dataset_version": "0.1",
-  "generated_at": "2026-10-18T17:32:44Z",
+  "generated_at": "2026-12-22T19:09:33Z",
   "source_file": "data/annotations/dataset_metadata.jsonl",
   "includes_synthetic": false,
-  "total_samples": 1438,
+  "total_samples": 2806,
   "excluded_synthetic_samples": 0,
   "skipped_invalid_records": 0,
   "malformed_lines": 0,
   "binary_labels": {
-    "legitimate": 219,
-    "scam": 219,
+    "legitimate": 909,
+    "scam": 897,
     "undecided": 0,
     "not_annotated": 1000
   },
   "class_balance": {
-    "legitimate_percent": 50.0,
-    "scam_percent": 50.0
+    "legitimate_percent": 50.33,
+    "scam_percent": 49.67
   },
   "class_distribution": {
-    "legitimate": 219,
-    "phishing": 100,
+    "legitimate": 909,
+    "phishing": 542,
     "brand_impersonation": 8,
-    "financial_scam": 100,
+    "financial_scam": 333,
     "data_theft": 11,
     "malware": 0,
     "browser_abuse": 0,
-    "other_scam": 0,
+    "other_scam": 3,
     "unknown": 0
   },
   "misinformation_labels": {
     "real": 500,
     "fake": 500,
     "undecided": 0,
-    "not_annotated": 438
+    "not_annotated": 1806
   },
   "misinformation_balance": {
     "real_percent": 50.0,
@@ -51,10 +51,10 @@
     "verified": 0,
     "provisional": 1000,
     "needs_review": 0,
-    "not_annotated": 438
+    "not_annotated": 1806
   },
   "platform_distribution": {
-    "facebook": 38,
+    "facebook": 122,
     "instagram": 0,
     "x": 0,
     "tiktok": 0,
@@ -63,36 +63,36 @@
     "telegram": 0,
     "whatsapp": 0,
     "reddit": 1000,
-    "website": 400,
+    "website": 1684,
     "other": 0,
     "unknown": 0
   },
   "collection_method_distribution": {
-    "manual": 38,
-    "public_dataset": 1400,
+    "manual": 122,
+    "public_dataset": 2684,
     "api": 0,
     "research_archive": 0,
     "synthetic_test": 0
   },
   "label_status": {
-    "verified": 438,
-    "provisional": 0,
+    "verified": 1804,
+    "provisional": 2,
     "needs_review": 0,
     "not_annotated": 1000
   },
   "dataset_version_distribution": {
-    "0.1": 1438
+    "0.1": 2806
   },
-  "total_images": 1037,
-  "total_embedded_urls": 229,
-  "samples_with_text": 1438,
-  "samples_with_images": 1037,
-  "samples_without_images": 401,
+  "total_images": 1405,
+  "total_embedded_urls": 1124,
+  "samples_with_text": 2806,
+  "samples_with_images": 1405,
+  "samples_without_images": 1401,
   "samples_with_multiple_images": 0,
-  "samples_with_urls": 229,
-  "samples_without_urls": 1209,
+  "samples_with_urls": 1124,
+  "samples_without_urls": 1682,
   "samples_with_multiple_urls": 0,
-  "samples_with_claimed_brand": 89,
+  "samples_with_claimed_brand": 524,
   "web_captures": {
     "attempts": 11,
     "captured": 4,
@@ -100,7 +100,7 @@
     "failed": 3,
     "skipped": 0,
     "samples_with_screenshot": 4,
-    "samples_with_urls_not_captured": 225,
+    "samples_with_urls_not_captured": 1120,
     "total_screenshots": 8,
     "distinct_final_domains": 8,
     "redirected_captures": 5,

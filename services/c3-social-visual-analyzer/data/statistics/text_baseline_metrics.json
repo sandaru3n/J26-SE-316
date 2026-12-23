@@ -9,56 +9,56 @@
     "seed": 42,
     "device": "cpu"
   },
-  "best_epoch": 3,
+  "best_epoch": 2,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 0.6503,
-      "val_f1_scam": 0.6429,
-      "val_accuracy": 0.697
+      "train_loss": 0.5693,
+      "val_f1_scam": 0.7652,
+      "val_accuracy": 0.8
     },
     {
       "epoch": 2,
-      "train_loss": 0.3855,
-      "val_f1_scam": 0.7692,
-      "val_accuracy": 0.7727
+      "train_loss": 0.3418,
+      "val_f1_scam": 0.8664,
+      "val_accuracy": 0.863
     },
     {
       "epoch": 3,
-      "train_loss": 0.204,
-      "val_f1_scam": 0.7879,
-      "val_accuracy": 0.7879
+      "train_loss": 0.1823,
+      "val_f1_scam": 0.8421,
+      "val_accuracy": 0.8556
     },
     {
       "epoch": 4,
-      "train_loss": 0.0961,
-      "val_f1_scam": 0.7879,
-      "val_accuracy": 0.7879
+      "train_loss": 0.0829,
+      "val_f1_scam": 0.8467,
+      "val_accuracy": 0.8444
     }
   ],
   "validation": {
-    "accuracy": 0.7879,
-    "precision_scam": 0.7879,
-    "recall_scam": 0.7879,
-    "f1_scam": 0.7879,
+    "accuracy": 0.863,
+    "precision_scam": 0.8392,
+    "recall_scam": 0.8955,
+    "f1_scam": 0.8664,
     "per_class": {
       "legitimate": {
-        "precision": 0.7879,
-        "recall": 0.7879,
-        "f1": 0.7879,
-        "support": 33
+        "precision": 0.8898,
+        "recall": 0.8309,
+        "f1": 0.8593,
+        "support": 136
       },
       "scam": {
-        "precision": 0.7879,
-        "recall": 0.7879,
-        "f1": 0.7879,
-        "support": 33
+        "precision": 0.8392,
+        "recall": 0.8955,
+        "f1": 0.8664,
+        "support": 134
       }
     },
     "macro": {
-      "precision": 0.7879,
-      "recall": 0.7879,
-      "f1": 0.7879
+      "precision": 0.8645,
+      "recall": 0.8632,
+      "f1": 0.8629
     },
     "confusion_matrix": {
       "labels": [
@@ -67,39 +67,39 @@
       ],
       "rows_true_cols_pred": [
         [
-          26,
-          7
+          113,
+          23
         ],
         [
-          7,
-          26
+          14,
+          120
         ]
       ]
     }
   },
   "test": {
-    "accuracy": 0.8333,
-    "precision_scam": 0.8667,
-    "recall_scam": 0.7879,
-    "f1_scam": 0.8254,
+    "accuracy": 0.8828,
+    "precision_scam": 0.8714,
+    "recall_scam": 0.8971,
+    "f1_scam": 0.8841,
     "per_class": {
       "legitimate": {
-        "precision": 0.8056,
-        "recall": 0.8788,
-        "f1": 0.8406,
-        "support": 33
+        "precision": 0.8947,
+        "recall": 0.8686,
+        "f1": 0.8815,
+        "support": 137
       },
       "scam": {
-        "precision": 0.8667,
-        "recall": 0.7879,
-        "f1": 0.8254,
-        "support": 33
+        "precision": 0.8714,
+        "recall": 0.8971,
+        "f1": 0.8841,
+        "support": 136
       }
     },
     "macro": {
-      "precision": 0.8361,
-      "recall": 0.8333,
-      "f1": 0.833
+      "precision": 0.8831,
+      "recall": 0.8828,
+      "f1": 0.8828
     },
     "confusion_matrix": {
       "labels": [
@@ -108,12 +108,12 @@
       ],
       "rows_true_cols_pred": [
         [
-          29,
-          4
+          119,
+          18
         ],
         [
-          7,
-          26
+          14,
+          122
         ]
       ]
     }
@@ -122,144 +122,306 @@
   "extra_sources": [],
   "test_by_source": {
     "DIFrauD job_scams": {
-      "n": 30,
-      "accuracy": 0.7333,
-      "f1_scam": 0.7143,
+      "n": 90,
+      "accuracy": 0.8222,
+      "f1_scam": 0.8333,
       "confusion_matrix": [
         [
-          12,
-          3
+          34,
+          11
         ],
         [
           5,
-          10
+          40
         ]
       ]
     },
     "Phish360 (Multimodal-Phishing-Benchmarks)": {
-      "n": 30,
-      "accuracy": 0.9,
-      "f1_scam": 0.8966,
+      "n": 120,
+      "accuracy": 0.9417,
+      "f1_scam": 0.9402,
       "confusion_matrix": [
         [
-          14,
-          1
+          58,
+          2
         ],
         [
-          2,
-          13
+          5,
+          55
+        ]
+      ]
+    },
+    "Zenodo phishing websites dataset": {
+      "n": 44,
+      "accuracy": 0.8409,
+      "f1_scam": 0.8444,
+      "confusion_matrix": [
+        [
+          18,
+          4
+        ],
+        [
+          3,
+          19
         ]
       ]
     },
     "manual": {
-      "n": 6,
-      "accuracy": 1.0,
-      "f1_scam": 1.0,
+      "n": 19,
+      "accuracy": 0.8947,
+      "f1_scam": 0.8889,
       "confusion_matrix": [
         [
-          3,
-          0
+          9,
+          1
         ],
         [
-          0,
-          3
+          1,
+          8
         ]
       ]
     }
   },
   "test_errors": [
     {
-      "sample_id": "SVT_001083",
+      "sample_id": "SVT_001125",
       "source_dataset": "Phish360 (Multimodal-Phishing-Benchmarks)",
-      "label": 0,
-      "pred": 1,
-      "p_scam": 0.8492
+      "label": 1,
+      "pred": 0,
+      "p_scam": 0.2853
+    },
+    {
+      "sample_id": "SVT_001138",
+      "source_dataset": "Phish360 (Multimodal-Phishing-Benchmarks)",
+      "label": 1,
+      "pred": 0,
+      "p_scam": 0.3775
     },
     {
       "sample_id": "SVT_001158",
       "source_dataset": "Phish360 (Multimodal-Phishing-Benchmarks)",
       "label": 1,
       "pred": 0,
-      "p_scam": 0.2171
+      "p_scam": 0.484
     },
     {
-      "sample_id": "SVT_001162",
-      "source_dataset": "Phish360 (Multimodal-Phishing-Benchmarks)",
-      "label": 1,
-      "pred": 0,
-      "p_scam": 0.481
-    },
-    {
-      "sample_id": "SVT_001252",
+      "sample_id": "SVT_001227",
       "source_dataset": "DIFrauD job_scams",
       "label": 0,
       "pred": 1,
-      "p_scam": 0.9519
+      "p_scam": 0.5022
+    },
+    {
+      "sample_id": "SVT_001263",
+      "source_dataset": "DIFrauD job_scams",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.7282
     },
     {
       "sample_id": "SVT_001272",
       "source_dataset": "DIFrauD job_scams",
       "label": 0,
       "pred": 1,
-      "p_scam": 0.9696
+      "p_scam": 0.9756
+    },
+    {
+      "sample_id": "SVT_001276",
+      "source_dataset": "DIFrauD job_scams",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.5001
     },
     {
       "sample_id": "SVT_001305",
       "source_dataset": "DIFrauD job_scams",
       "label": 0,
       "pred": 1,
-      "p_scam": 0.9349
-    },
-    {
-      "sample_id": "SVT_001343",
-      "source_dataset": "DIFrauD job_scams",
-      "label": 1,
-      "pred": 0,
-      "p_scam": 0.2943
+      "p_scam": 0.8737
     },
     {
       "sample_id": "SVT_001361",
       "source_dataset": "DIFrauD job_scams",
       "label": 1,
       "pred": 0,
-      "p_scam": 0.0371
+      "p_scam": 0.349
     },
     {
-      "sample_id": "SVT_001387",
+      "sample_id": "SVT_001463",
+      "source_dataset": "DIFrauD job_scams",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.7842
+    },
+    {
+      "sample_id": "SVT_001476",
+      "source_dataset": "DIFrauD job_scams",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.9096
+    },
+    {
+      "sample_id": "SVT_001493",
+      "source_dataset": "DIFrauD job_scams",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.6691
+    },
+    {
+      "sample_id": "SVT_001605",
+      "source_dataset": "DIFrauD job_scams",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.7953
+    },
+    {
+      "sample_id": "SVT_001627",
+      "source_dataset": "DIFrauD job_scams",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.6873
+    },
+    {
+      "sample_id": "SVT_001632",
+      "source_dataset": "DIFrauD job_scams",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.691
+    },
+    {
+      "sample_id": "SVT_001695",
       "source_dataset": "DIFrauD job_scams",
       "label": 1,
       "pred": 0,
-      "p_scam": 0.079
+      "p_scam": 0.4888
     },
     {
-      "sample_id": "SVT_001397",
+      "sample_id": "SVT_001806",
       "source_dataset": "DIFrauD job_scams",
       "label": 1,
       "pred": 0,
-      "p_scam": 0.0449
+      "p_scam": 0.1083
     },
     {
-      "sample_id": "SVT_001418",
+      "sample_id": "SVT_001818",
       "source_dataset": "DIFrauD job_scams",
       "label": 1,
       "pred": 0,
-      "p_scam": 0.4249
+      "p_scam": 0.1518
+    },
+    {
+      "sample_id": "SVT_001825",
+      "source_dataset": "DIFrauD job_scams",
+      "label": 1,
+      "pred": 0,
+      "p_scam": 0.0585
+    },
+    {
+      "sample_id": "SVT_002001",
+      "source_dataset": "Phish360 (Multimodal-Phishing-Benchmarks)",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.9445
+    },
+    {
+      "sample_id": "SVT_002119",
+      "source_dataset": "Phish360 (Multimodal-Phishing-Benchmarks)",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.977
+    },
+    {
+      "sample_id": "SVT_002226",
+      "source_dataset": "Phish360 (Multimodal-Phishing-Benchmarks)",
+      "label": 1,
+      "pred": 0,
+      "p_scam": 0.3217
+    },
+    {
+      "sample_id": "SVT_002343",
+      "source_dataset": "Phish360 (Multimodal-Phishing-Benchmarks)",
+      "label": 1,
+      "pred": 0,
+      "p_scam": 0.0626
+    },
+    {
+      "sample_id": "SVT_002454",
+      "source_dataset": "manual",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.9811
+    },
+    {
+      "sample_id": "SVT_002512",
+      "source_dataset": "manual",
+      "label": 1,
+      "pred": 0,
+      "p_scam": 0.2962
+    },
+    {
+      "sample_id": "SVT_002525",
+      "source_dataset": "Zenodo phishing websites dataset",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.9872
+    },
+    {
+      "sample_id": "SVT_002537",
+      "source_dataset": "Zenodo phishing websites dataset",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.5636
+    },
+    {
+      "sample_id": "SVT_002579",
+      "source_dataset": "Zenodo phishing websites dataset",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.9857
+    },
+    {
+      "sample_id": "SVT_002629",
+      "source_dataset": "Zenodo phishing websites dataset",
+      "label": 0,
+      "pred": 1,
+      "p_scam": 0.9706
+    },
+    {
+      "sample_id": "SVT_002766",
+      "source_dataset": "Zenodo phishing websites dataset",
+      "label": 1,
+      "pred": 0,
+      "p_scam": 0.2198
+    },
+    {
+      "sample_id": "SVT_002774",
+      "source_dataset": "Zenodo phishing websites dataset",
+      "label": 1,
+      "pred": 0,
+      "p_scam": 0.0764
+    },
+    {
+      "sample_id": "SVT_002784",
+      "source_dataset": "Zenodo phishing websites dataset",
+      "label": 1,
+      "pred": 0,
+      "p_scam": 0.0579
     }
   ],
   "label_counts": {
     "train": {
-      "0": 153,
-      "1": 153
+      "0": 634,
+      "1": 627
     },
     "val": {
-      "0": 33,
-      "1": 33
+      "0": 136,
+      "1": 134
     },
     "test": {
-      "0": 33,
-      "1": 33
+      "0": 137,
+      "1": 136
     }
   },
-  "training_seconds": 456.7,
-  "created_at": "2026-10-18T17:49:00.660558+00:00"
+  "training_seconds": 1775.1,
+  "created_at": "2026-12-22T18:06:16.645796+00:00"
 }

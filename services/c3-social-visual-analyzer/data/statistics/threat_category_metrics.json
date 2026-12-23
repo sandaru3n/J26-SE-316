@@ -15,91 +15,91 @@
     "lr": 3e-05,
     "seed": 42,
     "class_weights": [
-      0.5017,
-      1.0464,
-      1.0464,
-      10.4643
+      0.4949,
+      0.8278,
+      1.3351,
+      44.8214
     ],
     "device": "cpu"
   },
   "label_counts": {
     "train": {
-      "legitimate": 146,
+      "legitimate": 634,
       "data_theft": 7,
-      "phishing": 70,
-      "financial_scam": 70
+      "phishing": 379,
+      "financial_scam": 235
     },
     "val": {
-      "legitimate": 31,
+      "legitimate": 136,
       "data_theft": 2,
-      "phishing": 15,
-      "financial_scam": 15
+      "phishing": 81,
+      "financial_scam": 48
     },
     "test": {
-      "legitimate": 32,
-      "data_theft": 1,
-      "phishing": 15,
-      "financial_scam": 15
+      "legitimate": 137,
+      "data_theft": 2,
+      "phishing": 82,
+      "financial_scam": 50
     }
   },
-  "best_epoch": 4,
+  "best_epoch": 5,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 1.2753,
-      "val_macro_f1": 0.5723,
-      "val_accuracy": 0.746
+      "train_loss": 0.925,
+      "val_macro_f1": 0.5822,
+      "val_accuracy": 0.7753
     },
     {
       "epoch": 2,
-      "train_loss": 0.789,
-      "val_macro_f1": 0.596,
-      "val_accuracy": 0.7778
+      "train_loss": 0.4481,
+      "val_macro_f1": 0.8829,
+      "val_accuracy": 0.8539
     },
     {
       "epoch": 3,
-      "train_loss": 0.4712,
-      "val_macro_f1": 0.8644,
-      "val_accuracy": 0.8254
+      "train_loss": 0.1913,
+      "val_macro_f1": 0.8379,
+      "val_accuracy": 0.8652
     },
     {
       "epoch": 4,
-      "train_loss": 0.2683,
-      "val_macro_f1": 0.8785,
-      "val_accuracy": 0.8413
+      "train_loss": 0.0716,
+      "val_macro_f1": 0.8447,
+      "val_accuracy": 0.8652
     },
     {
       "epoch": 5,
-      "train_loss": 0.187,
-      "val_macro_f1": 0.8644,
-      "val_accuracy": 0.8254
+      "train_loss": 0.0359,
+      "val_macro_f1": 0.8922,
+      "val_accuracy": 0.8689
     }
   ],
   "validation": {
-    "accuracy": 0.8413,
+    "accuracy": 0.8689,
     "macro": {
-      "precision": 0.8816,
-      "recall": 0.8763,
-      "f1": 0.8785
+      "precision": 0.8847,
+      "recall": 0.9025,
+      "f1": 0.8922
     },
     "per_class": {
       "legitimate": {
-        "precision": 0.8387,
-        "recall": 0.8387,
-        "f1": 0.8387,
-        "support": 31
+        "precision": 0.8976,
+        "recall": 0.8382,
+        "f1": 0.8669,
+        "support": 136
       },
       "phishing": {
-        "precision": 1.0,
-        "recall": 0.9333,
-        "f1": 0.9655,
-        "support": 15
+        "precision": 0.9268,
+        "recall": 0.9383,
+        "f1": 0.9325,
+        "support": 81
       },
       "financial_scam": {
-        "precision": 0.6875,
-        "recall": 0.7333,
-        "f1": 0.7097,
-        "support": 15
+        "precision": 0.7143,
+        "recall": 0.8333,
+        "f1": 0.7692,
+        "support": 48
       },
       "data_theft": {
         "precision": 1.0,
@@ -117,21 +117,21 @@
       ],
       "rows_true_cols_pred": [
         [
-          26,
-          0,
+          114,
+          6,
+          16,
+          0
+        ],
+        [
           5,
-          0
-        ],
-        [
-          1,
-          14,
+          76,
           0,
           0
         ],
         [
-          4,
+          8,
           0,
-          11,
+          40,
           0
         ],
         [
@@ -144,36 +144,36 @@
     }
   },
   "test": {
-    "accuracy": 0.7619,
+    "accuracy": 0.845,
     "macro": {
-      "precision": 0.8158,
-      "recall": 0.812,
-      "f1": 0.8135
+      "precision": 0.7531,
+      "recall": 0.7645,
+      "f1": 0.7581
     },
     "per_class": {
       "legitimate": {
-        "precision": 0.7812,
-        "recall": 0.7812,
-        "f1": 0.7812,
-        "support": 32
+        "precision": 0.8571,
+        "recall": 0.8321,
+        "f1": 0.8444,
+        "support": 137
       },
       "phishing": {
-        "precision": 0.8571,
-        "recall": 0.8,
-        "f1": 0.8276,
-        "support": 15
+        "precision": 0.8875,
+        "recall": 0.8659,
+        "f1": 0.8765,
+        "support": 82
       },
       "financial_scam": {
-        "precision": 0.625,
-        "recall": 0.6667,
-        "f1": 0.6452,
-        "support": 15
+        "precision": 0.7679,
+        "recall": 0.86,
+        "f1": 0.8113,
+        "support": 50
       },
       "data_theft": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 1
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "support": 2
       }
     },
     "confusion_matrix": {
@@ -185,25 +185,25 @@
       ],
       "rows_true_cols_pred": [
         [
-          25,
-          1,
-          6,
-          0
+          114,
+          9,
+          13,
+          1
         ],
         [
-          3,
-          12,
+          11,
+          71,
           0,
           0
         ],
         [
-          4,
-          1,
-          10,
+          7,
+          0,
+          43,
           0
         ],
         [
-          0,
+          1,
           0,
           0,
           1
@@ -211,114 +211,296 @@
       ]
     }
   },
+  "test_original_rows": null,
+  "extra_sources": [],
+  "test_by_source": {
+    "DIFrauD job_scams": {
+      "n": 90,
+      "accuracy": 0.8222
+    },
+    "Phish360 (Multimodal-Phishing-Benchmarks)": {
+      "n": 120,
+      "accuracy": 0.8833
+    },
+    "Zenodo phishing websites dataset": {
+      "n": 44,
+      "accuracy": 0.8409
+    },
+    "manual": {
+      "n": 17,
+      "accuracy": 0.7059
+    }
+  },
   "test_by_group": {
     "data_theft": {
-      "n": 1,
-      "accuracy": 1.0
+      "n": 2,
+      "accuracy": 0.5
     },
     "financial_scam": {
-      "n": 15,
-      "accuracy": 0.6667
+      "n": 50,
+      "accuracy": 0.86
     },
     "legitimate": {
-      "n": 32,
-      "accuracy": 0.7812
+      "n": 137,
+      "accuracy": 0.8321
     },
     "phishing": {
-      "n": 15,
-      "accuracy": 0.8
+      "n": 82,
+      "accuracy": 0.8659
     }
   },
   "test_errors": [
     {
-      "sample_id": "SVT_001083",
+      "sample_id": "SVT_000001",
+      "true": "legitimate",
+      "pred": "data_theft",
+      "confidence": 0.7566
+    },
+    {
+      "sample_id": "SVT_001051",
       "true": "legitimate",
       "pred": "phishing",
-      "confidence": 0.5891
+      "confidence": 0.9315
+    },
+    {
+      "sample_id": "SVT_001125",
+      "true": "phishing",
+      "pred": "legitimate",
+      "confidence": 0.9799
     },
     {
       "sample_id": "SVT_001158",
       "true": "phishing",
       "pred": "legitimate",
-      "confidence": 0.8488
-    },
-    {
-      "sample_id": "SVT_001162",
-      "true": "phishing",
-      "pred": "legitimate",
-      "confidence": 0.8627
+      "confidence": 0.9486
     },
     {
       "sample_id": "SVT_001197",
       "true": "phishing",
       "pred": "legitimate",
-      "confidence": 0.6083
+      "confidence": 0.5477
     },
     {
-      "sample_id": "SVT_001227",
+      "sample_id": "SVT_001254",
       "true": "legitimate",
       "pred": "financial_scam",
-      "confidence": 0.7814
-    },
-    {
-      "sample_id": "SVT_001248",
-      "true": "legitimate",
-      "pred": "financial_scam",
-      "confidence": 0.541
-    },
-    {
-      "sample_id": "SVT_001252",
-      "true": "legitimate",
-      "pred": "financial_scam",
-      "confidence": 0.9314
+      "confidence": 0.9915
     },
     {
       "sample_id": "SVT_001263",
       "true": "legitimate",
       "pred": "financial_scam",
-      "confidence": 0.7442
+      "confidence": 0.9681
     },
     {
       "sample_id": "SVT_001272",
       "true": "legitimate",
       "pred": "financial_scam",
-      "confidence": 0.9269
-    },
-    {
-      "sample_id": "SVT_001305",
-      "true": "legitimate",
-      "pred": "financial_scam",
-      "confidence": 0.7531
+      "confidence": 0.9962
     },
     {
       "sample_id": "SVT_001361",
       "true": "financial_scam",
       "pred": "legitimate",
-      "confidence": 0.9099
-    },
-    {
-      "sample_id": "SVT_001385",
-      "true": "financial_scam",
-      "pred": "phishing",
-      "confidence": 0.6888
-    },
-    {
-      "sample_id": "SVT_001387",
-      "true": "financial_scam",
-      "pred": "legitimate",
-      "confidence": 0.7265
-    },
-    {
-      "sample_id": "SVT_001397",
-      "true": "financial_scam",
-      "pred": "legitimate",
-      "confidence": 0.5122
+      "confidence": 0.9898
     },
     {
       "sample_id": "SVT_001418",
       "true": "financial_scam",
       "pred": "legitimate",
-      "confidence": 0.6907
+      "confidence": 0.6221
+    },
+    {
+      "sample_id": "SVT_001431",
+      "true": "data_theft",
+      "pred": "legitimate",
+      "confidence": 0.9604
+    },
+    {
+      "sample_id": "SVT_001441",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.8643
+    },
+    {
+      "sample_id": "SVT_001463",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.9901
+    },
+    {
+      "sample_id": "SVT_001476",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.7379
+    },
+    {
+      "sample_id": "SVT_001479",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.6155
+    },
+    {
+      "sample_id": "SVT_001493",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.99
+    },
+    {
+      "sample_id": "SVT_001531",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.9949
+    },
+    {
+      "sample_id": "SVT_001618",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.8712
+    },
+    {
+      "sample_id": "SVT_001627",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.8673
+    },
+    {
+      "sample_id": "SVT_001795",
+      "true": "financial_scam",
+      "pred": "legitimate",
+      "confidence": 0.8833
+    },
+    {
+      "sample_id": "SVT_001806",
+      "true": "financial_scam",
+      "pred": "legitimate",
+      "confidence": 0.9719
+    },
+    {
+      "sample_id": "SVT_001818",
+      "true": "financial_scam",
+      "pred": "legitimate",
+      "confidence": 0.9942
+    },
+    {
+      "sample_id": "SVT_001948",
+      "true": "legitimate",
+      "pred": "phishing",
+      "confidence": 0.6443
+    },
+    {
+      "sample_id": "SVT_002001",
+      "true": "legitimate",
+      "pred": "phishing",
+      "confidence": 0.9951
+    },
+    {
+      "sample_id": "SVT_002072",
+      "true": "legitimate",
+      "pred": "phishing",
+      "confidence": 0.8713
+    },
+    {
+      "sample_id": "SVT_002119",
+      "true": "legitimate",
+      "pred": "phishing",
+      "confidence": 0.9962
+    },
+    {
+      "sample_id": "SVT_002123",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.9904
+    },
+    {
+      "sample_id": "SVT_002177",
+      "true": "phishing",
+      "pred": "legitimate",
+      "confidence": 0.5077
+    },
+    {
+      "sample_id": "SVT_002192",
+      "true": "phishing",
+      "pred": "legitimate",
+      "confidence": 0.9834
+    },
+    {
+      "sample_id": "SVT_002226",
+      "true": "phishing",
+      "pred": "legitimate",
+      "confidence": 0.9886
+    },
+    {
+      "sample_id": "SVT_002343",
+      "true": "phishing",
+      "pred": "legitimate",
+      "confidence": 0.9971
+    },
+    {
+      "sample_id": "SVT_002380",
+      "true": "phishing",
+      "pred": "legitimate",
+      "confidence": 0.9855
+    },
+    {
+      "sample_id": "SVT_002454",
+      "true": "legitimate",
+      "pred": "phishing",
+      "confidence": 0.9657
+    },
+    {
+      "sample_id": "SVT_002496",
+      "true": "financial_scam",
+      "pred": "legitimate",
+      "confidence": 0.9945
+    },
+    {
+      "sample_id": "SVT_002519",
+      "true": "financial_scam",
+      "pred": "legitimate",
+      "confidence": 0.7854
+    },
+    {
+      "sample_id": "SVT_002525",
+      "true": "legitimate",
+      "pred": "phishing",
+      "confidence": 0.9973
+    },
+    {
+      "sample_id": "SVT_002574",
+      "true": "legitimate",
+      "pred": "phishing",
+      "confidence": 0.7505
+    },
+    {
+      "sample_id": "SVT_002579",
+      "true": "legitimate",
+      "pred": "phishing",
+      "confidence": 0.9973
+    },
+    {
+      "sample_id": "SVT_002629",
+      "true": "legitimate",
+      "pred": "financial_scam",
+      "confidence": 0.9966
+    },
+    {
+      "sample_id": "SVT_002766",
+      "true": "phishing",
+      "pred": "legitimate",
+      "confidence": 0.925
+    },
+    {
+      "sample_id": "SVT_002774",
+      "true": "phishing",
+      "pred": "legitimate",
+      "confidence": 0.8558
+    },
+    {
+      "sample_id": "SVT_002784",
+      "true": "phishing",
+      "pred": "legitimate",
+      "confidence": 0.9966
     }
   ],
   "unlabelled_categories": [
@@ -328,6 +510,6 @@
     "other_scam"
   ],
   "notes": "Each scam class comes from a single source dataset (phishing: Phish360 emails, financial_scam: DIFrauD job scams), so the model can partly learn source style; data_theft has 10 samples.",
-  "training_seconds": 500.0,
-  "created_at": "2026-10-15T13:10:29.447900+00:00"
+  "training_seconds": 2290.7,
+  "created_at": "2026-12-22T18:44:41.217305+00:00"
 }
