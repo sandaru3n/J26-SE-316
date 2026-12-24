@@ -5,7 +5,7 @@ import { useAuth } from '../../auth/hooks/useAuth.js'
 
 const SECTION_LINKS = [
   { hash: '#top', label: 'Home' },
-  { hash: '#threats', label: 'Threats' },
+  { to: '/threats', label: 'Threats' },
   { hash: '#how-it-works', label: 'How It Works' },
   { hash: '#modules', label: 'Modules' },
   { hash: '#research', label: 'Research' },
@@ -24,8 +24,8 @@ export default function HomeHeader() {
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Home page sections">
           {SECTION_LINKS.map((link) => (
             <Link
-              key={link.hash}
-              to={{ pathname: '/', hash: link.hash }}
+              key={link.to || link.hash}
+              to={link.to || { pathname: '/', hash: link.hash }}
               className="rounded-lg px-4 py-2 text-sm font-semibold text-st-muted transition-all hover:bg-st-low hover:text-st-ink"
             >
               {link.label}

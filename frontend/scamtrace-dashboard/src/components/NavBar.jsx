@@ -9,6 +9,7 @@ const USER_LINKS = [
   { to: '/url-analyzer', label: 'Threat Analysis' },
   { to: '/c2', label: 'C2 · Content & Behavior' },
   { to: '/social-visual-analysis', label: 'Social Visual Analysis' },
+  { to: '/threats', label: 'Threats' },
   { to: '/code-audit', label: 'Repository Audit', end: true },
   { to: '/history', label: 'History' },
   { to: '/profile', label: 'Profile' },

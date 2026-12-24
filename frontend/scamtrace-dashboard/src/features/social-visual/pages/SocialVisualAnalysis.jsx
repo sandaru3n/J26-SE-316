@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BarChart3, Database, DownloadCloud, ExternalLink, Eye, ImageOff, Link2, Loader2, Search } from 'lucide-react'
 import AppShell from '../../../components/AppShell.jsx'
-import { analyzePostStream, dataUrlToFile, fetchSocialPost } from '../api/socialVisualApi.js'
+import { analyzePostStream, dataUrlToFile, fetchSocialPost, saveSocialVisualResult } from '../api/socialVisualApi.js'
 import AnalysisProgress from '../components/AnalysisProgress.jsx'
 import BrandAnalysisCard from '../components/BrandAnalysisCard.jsx'
 import ConsistencyAnalysis from '../components/ConsistencyAnalysis.jsx'
@@ -89,6 +90,8 @@ export default function SocialVisualAnalysis() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
+  const [savedId, setSavedId] = useState('')
+  const [saveNote, setSaveNote] = useState('')
   const [liveSteps, setLiveSteps] = useState([])
 
   const resultsRef = useRef(null)
@@ -101,10 +104,26 @@ export default function SocialVisualAnalysis() {
 
   async function runAnalysis(input) {
     setResult(null)
+    setSavedId('')
+    setSaveNote('')
     setLiveSteps([])
     setLoading(true)
     try {
-      setResult(await analyzePostStream(input, (step) => setLiveSteps((steps) => [...steps.filter((s) => s.key !== step.key), step])))
+      const analysis = await analyzePostStream(input, (step) => setLiveSteps((steps) => [...steps.filter((s) => s.key !== step.key), step]))
+      setResult(analysis)
+      try {
+        const saved = await saveSocialVisualResult({
+          platform: input.platform,
+          postText: input.postText,
+          embeddedUrl: input.embeddedUrl,
+          sourceUrl: fetched?.permalink || postUrl.trim(),
+          result: analysis,
+        })
+        setSavedId(saved.result_id)
+        setSaveNote('Saved. You can open it again from Threats.')
+      } catch (saveError) {
+        setSaveNote(saveError.message)
+      }
     } catch (err) {
       setError(err.message)
     } finally {
@@ -292,6 +311,12 @@ export default function SocialVisualAnalysis() {
 
             {result && (
               <div ref={resultsRef} className="scroll-mt-24 space-y-6">
+                {saveNote && (
+                  <p className="rounded-lg bg-st-low p-4 text-sm text-st-navy">
+                    {saveNote}{' '}
+                    {savedId && <Link to={`/threats/${savedId}`} className="font-semibold text-st-blue-dark hover:underline">View saved result</Link>}
+                  </p>
+                )}
                 <ResultNav />
                 <div className="st-stagger space-y-6">
                   <Anchor id="summary"><ThreatAssessment assessment={result.assessment} disclaimer={result.disclaimer} /></Anchor>
