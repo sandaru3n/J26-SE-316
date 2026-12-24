@@ -667,6 +667,11 @@
   font-size: 13px;
 }
 
+.ca-remediation__rag ul {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+}
+
 .ca-remediation__button {
   font-size: 14px;
   padding: 9px 18px;
@@ -1209,6 +1214,33 @@
 
 .ca-form__button.ca-review__reject:hover:not(:disabled) {
   background: #93000a;
+}
+
+.ca-form__button.ca-review__revise {
+  background: #ffffff;
+  color: var(--ca-heading);
+  border: 1px solid var(--ca-border-strong);
+  box-shadow: none;
+}
+
+.ca-form__button.ca-review__revise:hover:not(:disabled) {
+  background: var(--ca-surface-2);
+}
+
+.ca-review__editor {
+  margin-top: 8px;
+}
+
+.ca-review__code {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  margin: 8px 0;
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+  resize: vertical;
 }
 
 .ca-form__button.ca-dialog__cancel {

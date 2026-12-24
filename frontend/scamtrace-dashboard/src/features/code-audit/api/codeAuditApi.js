@@ -1,9 +1,11 @@
 // API client for the C4 Code Quality & Vulnerability Auditor service.
 
+import { localServiceUrl } from '../../../api/localServiceUrl.js'
+
 const API_BASE_URL =
-  import.meta.env.VITE_C4_API_BASE_URL || 'http://localhost:8000/api/v1'
+  import.meta.env.VITE_C4_API_BASE_URL || localServiceUrl(8000, '/api/v1')
 // Repository submissions go through the authenticated API Gateway, which records scan ownership.
-const GATEWAY_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const GATEWAY_BASE_URL = import.meta.env.VITE_API_URL || localServiceUrl(5000, '/api')
 
 export class CodeAuditApiError extends Error {
   constructor(message, status, code = null, data = null) {
@@ -203,6 +205,18 @@ export function generateRemediation(findingId) {
   return postJson(
     `${API_BASE_URL}/findings/${encodeURIComponent(findingId)}/remediation`,
     'Unable to generate a remediation suggestion.'
+  )
+}
+
+/**
+ * POST /remediations/{remediationId}/revision
+ * Stores an analyst edit of a failed candidate. The model is not called.
+ */
+export function reviseRemediation(remediationId, patchedCode) {
+  return postJson(
+    `${API_BASE_URL}/remediations/${encodeURIComponent(remediationId)}/revision`,
+    'Unable to save the revised suggestion.',
+    { patched_code: patchedCode }
   )
 }
 

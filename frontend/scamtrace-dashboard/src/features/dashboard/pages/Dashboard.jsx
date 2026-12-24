@@ -558,7 +558,7 @@ export default function Dashboard() {
               </div>
             </div>
             <p className="mt-4 flex items-center gap-1.5 text-[0.6875rem] font-semibold text-st-outline">
-              <Activity className="h-3.5 w-3.5" aria-hidden="true" /> Status is checked from your browser each time the dashboard loads.
+              <Activity className="h-3.5 w-3.5" aria-hidden="true" /> Status is checked through the API gateway each time the dashboard loads.
             </p>
           </Card>
           <SystemStatus health={health} />

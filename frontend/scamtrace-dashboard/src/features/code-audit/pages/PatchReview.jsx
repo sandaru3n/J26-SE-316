@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import AppShell from '../../../components/AppShell.jsx'
 import { CODE_AUDIT_SECTION } from '../navigation.js'
-import { getReviewWorkspace, startReview, validateRemediation } from '../api/codeAuditApi.js'
+import {
+  generateRemediation,
+  getReviewWorkspace,
+  reviseRemediation,
+  startReview,
+  validateRemediation,
+} from '../api/codeAuditApi.js'
 import CodeViewer from '../components/CodeViewer.jsx'
 import DiffViewer from '../components/DiffViewer.jsx'
 import PatchActions from '../components/PatchActions.jsx'
@@ -56,12 +62,18 @@ export default function PatchReview() {
 
 /** HITL Analyst Review workspace for one AI remediation suggestion. */
 function AnalystReview({ remediationId }) {
+  const navigate = useNavigate()
+  const routerLocation = useLocation()
   const [workspace, setWorkspace] = useState(null)
   const [review, setReview] = useState(null)
   const [loadError, setLoadError] = useState(null)
-  const [notice, setNotice] = useState(null)
+  const [notice, setNotice] = useState(routerLocation.state?.notice || null)
   const [validating, setValidating] = useState(false)
   const [validationError, setValidationError] = useState(null)
+  const [busy, setBusy] = useState(null) // 'generate' | 'revise'
+  const [actionError, setActionError] = useState(null)
+  const [revising, setRevising] = useState(false)
+  const [draft, setDraft] = useState('')
 
   const fetchWorkspace = useCallback(async () => {
     const data = await getReviewWorkspace(remediationId)
@@ -117,6 +129,53 @@ function AnalystReview({ remediationId }) {
     setNotice(message)
   }
 
+  async function openCandidate(record, previousCode) {
+    try {
+      await validateRemediation(record.remediation_id)
+    } catch {
+      // The new review page can run validation if this check did not finish.
+    }
+    if (previousCode && record.patched_code === previousCode) {
+      navigate(
+        `/code-audit/remediations/${encodeURIComponent(record.remediation_id)}/review`,
+        { state: { notice: 'The new suggestion is the same as the previous one. Revise the code if it still fails validation.' } }
+      )
+      return
+    }
+    navigate(`/code-audit/remediations/${encodeURIComponent(record.remediation_id)}/review`)
+  }
+
+  async function handleRegenerate() {
+    setBusy('generate')
+    setActionError(null)
+    try {
+      const record = await generateRemediation(workspace.finding.finding_id)
+      if (!record.patched_code) {
+        setActionError('The model did not return a candidate patch. You can revise the failed code instead.')
+        return
+      }
+      await openCandidate(record, workspace.remediation.patched_code)
+    } catch (err) {
+      setActionError(err.message)
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  async function handleRevise() {
+    setBusy('revise')
+    setActionError(null)
+    try {
+      const record = await reviseRemediation(remediationId, draft)
+      setRevising(false)
+      await openCandidate(record)
+    } catch (err) {
+      setActionError(err.message)
+    } finally {
+      setBusy(null)
+    }
+  }
+
   if (!remediationId) {
     return (
       <ReviewPage>
@@ -147,6 +206,9 @@ function AnalystReview({ remediationId }) {
 
   const { finding, remediation, validation, policy } = workspace
   const decided = review && review.decision !== 'PENDING'
+  const validationStatus = validation?.status || remediation.validation_status
+  const canRetry = !decided && remediation.patched_code
+    && (validationStatus === 'FAILED' || validationStatus === 'ERROR')
   const location = finding.end_line && finding.end_line !== finding.start_line
     ? `${finding.start_line}–${finding.end_line}`
     : finding.start_line
@@ -284,7 +346,52 @@ function AnalystReview({ remediationId }) {
         )}
       </Section>
 
-      <Section letter="F" title="Analyst Decision">
+      {canRetry && (
+        <Section letter="F" title="Fix This Suggestion">
+          <p>
+            This candidate cannot be accepted. Generate a new suggestion, or edit the code
+            and validate it again. The local model can return the same patch, so revising
+            the code is the reliable way to fix a failed suggestion.
+          </p>
+          <div className="ca-review__buttons">
+            <button type="button" className="ca-form__button" onClick={handleRegenerate}
+                    disabled={busy !== null}>
+              {busy === 'generate' ? 'Generating a new suggestion…' : 'Generate a new suggestion'}
+            </button>
+            <button type="button" className="ca-form__button ca-review__revise"
+                    onClick={() => { setDraft(remediation.patched_code); setRevising(true); setActionError(null) }}
+                    disabled={busy !== null}>
+              Revise and validate
+            </button>
+          </div>
+          {revising && (
+            <div className="ca-review__editor">
+              <label className="ca-form__label" htmlFor="ca-revision-code">Revised suggested code</label>
+              <textarea id="ca-revision-code" className="ca-form__input ca-review__code"
+                        value={draft} rows={10} spellCheck={false}
+                        onChange={(event) => setDraft(event.target.value)}
+                        disabled={busy !== null} />
+              <p className="ca-detail__note">
+                Validation runs on this code only. Nothing is written to the repository until
+                a later candidate passes validation and you accept it.
+              </p>
+              <div className="ca-review__buttons">
+                <button type="button" className="ca-form__button ca-dialog__cancel"
+                        onClick={() => setRevising(false)} disabled={busy !== null}>
+                  Cancel
+                </button>
+                <button type="button" className="ca-form__button" onClick={handleRevise}
+                        disabled={busy !== null || !draft.trim()}>
+                  {busy === 'revise' ? 'Saving and validating…' : 'Save revision and validate'}
+                </button>
+              </div>
+            </div>
+          )}
+          {actionError && <p className="ca-error" role="alert">{actionError}</p>}
+        </Section>
+      )}
+
+      <Section letter={canRetry ? 'G' : 'F'} title="Analyst Decision">
         {notice && <p className="ca-review__warning" role="status">{notice}</p>}
         <PatchActions
           remediationId={remediation.remediation_id}
