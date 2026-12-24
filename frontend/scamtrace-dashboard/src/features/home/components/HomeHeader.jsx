@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
-import { LayoutDashboard, Radar } from 'lucide-react'
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { LayoutDashboard, Menu, Radar, X } from 'lucide-react'
 import Logo from '../../../components/Logo.jsx'
 import { useAuth } from '../../auth/hooks/useAuth.js'
 
@@ -11,8 +12,19 @@ const SECTION_LINKS = [
   { hash: '#research', label: 'Research' },
 ]
 
+function linkTarget(link) {
+  return link.to || { pathname: '/', hash: link.hash }
+}
+
+function linkActive(link, pathname) {
+  if (link.to) return pathname === link.to || pathname.startsWith(`${link.to}/`)
+  return pathname === '/'
+}
+
 export default function HomeHeader() {
   const { user, loading } = useAuth()
+  const { pathname } = useLocation()
+  const [open, setOpen] = useState(false)
 
   return (
     <header className="fixed top-0 z-50 w-full border-b border-st-container bg-white/95 shadow-[0_2px_12px_rgba(7,28,140,0.08)] backdrop-blur-md">
@@ -22,15 +34,20 @@ export default function HomeHeader() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Home page sections">
-          {SECTION_LINKS.map((link) => (
-            <Link
-              key={link.to || link.hash}
-              to={link.to || { pathname: '/', hash: link.hash }}
-              className="rounded-lg px-4 py-2 text-sm font-semibold text-st-muted transition-all hover:bg-st-low hover:text-st-ink"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {SECTION_LINKS.map((link) => {
+            const active = linkActive(link, pathname)
+            return (
+              <Link
+                key={link.to || link.hash}
+                to={linkTarget(link)}
+                className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
+                  active ? 'bg-st-low text-st-navy' : 'text-st-muted hover:bg-st-low hover:text-st-ink'
+                }`}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -60,8 +77,41 @@ export default function HomeHeader() {
               </Link>
             </>
           )}
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-st-navy ring-1 ring-st-container lg:hidden"
+            aria-expanded={open}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
         </div>
       </div>
+
+      {open && (
+        <nav className="border-t border-st-container bg-white px-4 py-3 lg:hidden" aria-label="Mobile page sections">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            {SECTION_LINKS.map((link) => (
+              <Link
+                key={link.to || link.hash}
+                to={linkTarget(link)}
+                onClick={() => setOpen(false)}
+                className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${
+                  linkActive(link, pathname) ? 'bg-st-low text-st-navy' : 'text-st-muted'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            {!loading && !user && (
+              <Link to="/login" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-st-navy sm:hidden">
+                Login
+              </Link>
+            )}
+          </div>
+        </nav>
+      )}
     </header>
   )
 }
