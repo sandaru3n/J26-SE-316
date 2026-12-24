@@ -21,7 +21,8 @@ from app.utils.url_utils import normalize_evidence_url, url_hostname
 
 SOCIAL_MEDIA_DOMAINS = frozenset({
     "facebook.com", "fb.com", "fb.me", "fb.watch", "messenger.com",
-    "instagram.com", "threads.net", "x.com", "twitter.com", "t.co", "twimg.com",
+    "instagram.com", "instagr.am", "cdninstagram.com", "threads.net", "threads.com", "fbcdn.net",
+    "x.com", "twitter.com", "t.co", "twimg.com",
     "tiktok.com", "linkedin.com", "youtube.com", "youtu.be",
     "reddit.com", "redd.it", "whatsapp.com", "wa.me", "t.me", "telegram.org", "telegram.me",
     "pinterest.com", "pin.it", "pinimg.com",

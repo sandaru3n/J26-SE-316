@@ -51,7 +51,7 @@ MISINFO_MODEL_DIR = MODELS_DIR / "misinformation" / "distilbert-base-uncased"
 LOGO_DETECTOR = MODELS_DIR / "logo_detector" / "yolo11n_logo_baseline_best.pt"
 CLIP_MODEL = "openai/clip-vit-base-patch16"
 
-PLATFORMS = ("facebook", "instagram", "x", "tiktok", "whatsapp", "telegram", "reddit", "pinterest", "linkedin", "youtube", "other")
+PLATFORMS = ("facebook", "instagram", "threads", "x", "tiktok", "whatsapp", "telegram", "reddit", "pinterest", "linkedin", "youtube", "other")
 
 TEXT_TEMPLATES = (
     "the {name} logo",
