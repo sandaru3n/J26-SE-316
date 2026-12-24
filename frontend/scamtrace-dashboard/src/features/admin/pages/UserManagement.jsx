@@ -1,25 +1,44 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Users } from 'lucide-react'
+import { ArrowLeft, CircleAlert } from 'lucide-react'
 import api, { getErrorMessage } from '../../../api/api.js'
-import { FormAlert } from '../../auth/components/AuthLayout.jsx'
+import AppShell from '../../../components/AppShell.jsx'
 import { useAuth } from '../../auth/hooks/useAuth.js'
 import ConfirmDialog from '../components/ConfirmDialog.jsx'
 
-const actionButton = 'rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
-
 function RoleBadge({ role }) {
-  const style = role === 'ADMIN'
-    ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
-    : 'bg-sky-500/15 text-sky-300 border-sky-500/30'
-  return <span className={`px-2 py-0.5 rounded-full text-xs font-semibold border ${style}`}>{role}</span>
+  return (
+    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${role === 'ADMIN' ? 'bg-st-navy text-white' : 'bg-st-container text-st-navy'}`}>
+      {role}
+    </span>
+  )
 }
 
 function StatusBadge({ active }) {
-  const style = active
-    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-    : 'bg-red-500/15 text-red-300 border-red-500/30'
-  return <span className={`px-2 py-0.5 rounded-full text-xs font-semibold border ${style}`}>{active ? 'Active' : 'Disabled'}</span>
+  return (
+    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${active ? 'bg-emerald-50 text-emerald-700' : 'bg-st-error-bg text-st-error-ink'}`}>
+      {active ? 'Active' : 'Disabled'}
+    </span>
+  )
+}
+
+function UserActions({ user, self, onStatus, onRole }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <button type="button" disabled={self} title={self ? 'You cannot change your own status' : undefined}
+              onClick={onStatus}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40 ${
+                user.is_active ? 'bg-st-error-bg text-st-error-ink hover:bg-red-100' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+              }`}>
+        {user.is_active ? 'Deactivate' : 'Activate'}
+      </button>
+      <button type="button" disabled={self} title={self ? 'You cannot change your own role' : undefined}
+              onClick={onRole}
+              className="rounded-lg bg-st-low px-3 py-1.5 text-xs font-semibold text-st-navy hover:bg-st-container disabled:cursor-not-allowed disabled:opacity-40">
+        {user.role === 'USER' ? 'Make ADMIN' : 'Make USER'}
+      </button>
+    </div>
+  )
 }
 
 function describe(action) {
@@ -76,73 +95,110 @@ export default function UserManagement() {
   const dialog = pending && describe(pending)
 
   return (
-    <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-10 text-slate-100 space-y-6">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <Users className="w-8 h-8 text-sky-400" />
-          <div>
-            <h1 className="text-2xl font-semibold">User Management</h1>
-            <p className="text-sm text-slate-400">Activate, deactivate and change roles (USER / ADMIN).</p>
+    <AppShell title="User Management" section={{ label: 'Admin', to: '/admin' }}>
+      <div className="flex w-full flex-col gap-6 px-4 py-8 md:px-8">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-1">
+            <span className="w-fit rounded-full bg-st-container px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-widest text-st-blue-dark">
+              Administration
+            </span>
+            <h1 className="font-manrope text-[1.75rem] font-bold tracking-tight text-st-navy lg:text-4xl">User Management</h1>
+            <p className="max-w-2xl text-base text-st-muted">Activate, deactivate and change user roles.</p>
           </div>
+          <Link to="/admin" className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-st-blue-dark hover:underline">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Admin Dashboard
+          </Link>
         </div>
-        <Link to="/admin" className="text-sm text-sky-400 hover:text-sky-300">← Admin Dashboard</Link>
-      </header>
 
-      <FormAlert>{error}</FormAlert>
-      <FormAlert tone="success">{notice}</FormAlert>
-      {!users && !error && <p className="text-sm text-slate-400">Loading users…</p>}
+        {error && (
+          <div role="alert" className="flex items-start gap-2 rounded-lg bg-st-error-bg p-3 text-sm text-st-error-ink">
+            <CircleAlert className="mt-0.5 h-[18px] w-[18px] shrink-0" aria-hidden="true" /> {error}
+          </div>
+        )}
+        {notice && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+        {!users && !error && <p className="text-sm text-st-muted">Loading users…</p>}
 
-      {users && (
-        <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/80">
-          <table className="w-full text-sm">
-            <thead className="bg-slate-900 text-left text-xs uppercase tracking-wide text-slate-400">
-              <tr>
-                <th className="px-4 py-3">Name</th>
-                <th className="px-4 py-3">Email</th>
-                <th className="px-4 py-3">Role</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Created</th>
-                <th className="px-4 py-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800">
+        {users && (
+          <>
+            <section className="space-y-3 md:hidden">
               {users.map((user) => {
                 const self = user.id === currentUser?.id
                 return (
-                  <tr key={user.id} className="hover:bg-slate-800/40">
-                    <td className="px-4 py-3 font-medium">{user.name}{self && <span className="ml-2 text-xs text-slate-500">(you)</span>}</td>
-                    <td className="px-4 py-3 text-slate-300 break-all">{user.email}</td>
-                    <td className="px-4 py-3"><RoleBadge role={user.role} /></td>
-                    <td className="px-4 py-3"><StatusBadge active={user.is_active} /></td>
-                    <td className="px-4 py-3 text-slate-400 whitespace-nowrap">{new Date(user.created_at).toLocaleDateString()}</td>
-                    <td className="px-4 py-3">
-                      <div className="flex justify-end gap-2">
-                        <button type="button" disabled={self} title={self ? 'You cannot change your own status' : undefined}
-                                onClick={() => setPending({ user, type: 'status' })}
-                                className={`${actionButton} ${user.is_active
-                                  ? 'border-red-500/40 text-red-300 hover:bg-red-500/10'
-                                  : 'border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10'}`}>
-                          {user.is_active ? 'Deactivate' : 'Activate'}
-                        </button>
-                        <button type="button" disabled={self} title={self ? 'You cannot change your own role' : undefined}
-                                onClick={() => setPending({ user, type: 'role' })}
-                                className={`${actionButton} border-slate-600 text-slate-200 hover:bg-slate-800`}>
-                          {user.role === 'USER' ? 'Make ADMIN' : 'Make USER'}
-                        </button>
+                  <article key={user.id} className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-st-container/60">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-base font-semibold text-st-navy">
+                          {user.name}{self && <span className="ml-2 text-xs font-medium text-st-muted">(you)</span>}
+                        </p>
+                        <p className="truncate text-sm text-st-muted">{user.email}</p>
                       </div>
-                    </td>
-                  </tr>
+                      <StatusBadge active={user.is_active} />
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <RoleBadge role={user.role} />
+                      <span className="text-xs text-st-muted">Joined {new Date(user.created_at).toLocaleDateString()}</span>
+                    </div>
+                    <div className="mt-4">
+                      <UserActions
+                        user={user}
+                        self={self}
+                        onStatus={() => setPending({ user, type: 'status' })}
+                        onRole={() => setPending({ user, type: 'role' })}
+                      />
+                    </div>
+                  </article>
                 )
               })}
-            </tbody>
-          </table>
-        </div>
-      )}
+            </section>
+
+            <section className="hidden overflow-x-auto rounded-xl bg-white p-4 shadow-sm ring-1 ring-st-container/60 md:block sm:p-6">
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="bg-st-low/60 text-[0.6875rem] font-bold uppercase tracking-wider text-st-outline">
+                    <th className="rounded-l-lg px-3 py-2">Name</th>
+                    <th className="px-3 py-2">Email</th>
+                    <th className="px-3 py-2">Role</th>
+                    <th className="px-3 py-2">Status</th>
+                    <th className="px-3 py-2">Created</th>
+                    <th className="rounded-r-lg px-3 py-2 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-st-container">
+                  {users.map((user) => {
+                    const self = user.id === currentUser?.id
+                    return (
+                      <tr key={user.id} className="align-middle">
+                        <td className="px-3 py-3 text-sm font-semibold text-st-navy">
+                          {user.name}{self && <span className="ml-2 text-xs font-medium text-st-muted">(you)</span>}
+                        </td>
+                        <td className="px-3 py-3 text-sm text-st-muted">{user.email}</td>
+                        <td className="px-3 py-3"><RoleBadge role={user.role} /></td>
+                        <td className="px-3 py-3"><StatusBadge active={user.is_active} /></td>
+                        <td className="whitespace-nowrap px-3 py-3 text-sm text-st-muted">{new Date(user.created_at).toLocaleDateString()}</td>
+                        <td className="px-3 py-3">
+                          <div className="flex justify-end">
+                            <UserActions
+                              user={user}
+                              self={self}
+                              onStatus={() => setPending({ user, type: 'status' })}
+                              onRole={() => setPending({ user, type: 'role' })}
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </section>
+          </>
+        )}
+      </div>
 
       {dialog && (
         <ConfirmDialog title={dialog.title} message={dialog.message} confirmLabel={dialog.label}
                        danger={dialog.danger} busy={busy} onConfirm={confirm} onCancel={cancel} />
       )}
-    </main>
+    </AppShell>
   )
 }

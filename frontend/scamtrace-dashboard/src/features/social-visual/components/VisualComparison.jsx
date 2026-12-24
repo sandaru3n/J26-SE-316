@@ -6,16 +6,20 @@ export default function VisualComparison({ postImage, screenshot, visual }) {
     <Card title="Visual comparison" subtitle="Post image vs destination screenshot (CLIP image embeddings + pHash)" icon={Images}>
       {!visual ? <NotAvailable>Needs both a post image and a captured webpage.</NotAvailable> : (
         <>
-          <div className="grid grid-cols-2 gap-4">
-            <figure>
-              <img src={postImage} alt="Post" className="w-full h-64 object-contain rounded-lg border border-st-container bg-st-low" />
-              <figcaption className="mt-1 text-center text-xs text-st-muted">Post image</figcaption>
-            </figure>
-            <figure>
-              <img src={screenshot} alt="Website" className="w-full h-64 object-contain rounded-lg border border-st-container bg-st-low" />
-              <figcaption className="mt-1 text-center text-xs text-st-muted">Website screenshot</figcaption>
-            </figure>
-          </div>
+          {postImage && screenshot ? (
+            <div className="grid grid-cols-2 gap-4">
+              <figure>
+                <img src={postImage} alt="Post" className="w-full h-64 object-contain rounded-lg border border-st-container bg-st-low" />
+                <figcaption className="mt-1 text-center text-xs text-st-muted">Post image</figcaption>
+              </figure>
+              <figure>
+                <img src={screenshot} alt="Website" className="w-full h-64 object-contain rounded-lg border border-st-container bg-st-low" />
+                <figcaption className="mt-1 text-center text-xs text-st-muted">Website screenshot</figcaption>
+              </figure>
+            </div>
+          ) : (
+            <NotAvailable>Images and screenshots are not stored with a saved result. The similarity scores are shown below.</NotAvailable>
+          )}
           <div className="mt-4 space-y-3">
             <Bar label="CLIP visual similarity" value={visual.clip_cosine}
                  tone={visual.clip_cosine >= visual.low_threshold ? 'bg-emerald-500' : 'bg-red-500'}

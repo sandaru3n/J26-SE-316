@@ -374,7 +374,7 @@ export default function UrlAnalyzer() {
 
   return (
     <C1ThemeContext.Provider value={{ theme, toggleTheme, isDark }}>
-      <AppShell title="Threat Analysis">
+      <AppShell title="URL & Domain Analyzer">
         {/* Dynamic Theme Cybersecurity SOC Wrapper */}
         <div
           className="c1-console min-h-screen transition-colors duration-200 selection:bg-blue-500/30 selection:text-blue-200"
