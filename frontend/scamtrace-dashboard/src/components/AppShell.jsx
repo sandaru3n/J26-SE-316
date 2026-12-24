@@ -23,8 +23,8 @@ import Logo from './Logo.jsx'
 
 const NAV_LINKS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutGrid },
-  { to: '/url-analyzer', label: 'Threat Analysis', icon: ScanSearch },
-  { to: '/c2', label: 'C2 · Content & Behavior', icon: Radar },
+  { to: '/url-analyzer', label: 'URL & Domain Analyzer', icon: ScanSearch },
+  { to: '/c2', label: 'Content & Behavior', icon: Radar },
   { to: '/social-visual-analysis', label: 'Social Visual Analysis', icon: Images },
   { to: '/threats', label: 'Threats', icon: ShieldAlert },
   { to: '/code-audit', label: 'Repository Audit', projects: true },
@@ -138,7 +138,7 @@ function Sidebar({ onNavigate }) {
           ) : (
             <NavLink key={to} to={to} end={end} className={navClass} onClick={onNavigate}>
               <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-              <span>{label}</span>
+              <span className="whitespace-nowrap">{label}</span>
             </NavLink>
           ))}
         </nav>
@@ -173,7 +173,7 @@ export default function AppShell({ title, section, children }) {
 
   return (
     <div className="min-h-screen bg-st-surface font-inter text-st-ink antialiased selection:bg-st-fixed selection:text-st-navy">
-      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 lg:block">
+      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-72 lg:block">
         <Sidebar />
       </aside>
 
@@ -185,7 +185,7 @@ export default function AppShell({ title, section, children }) {
             aria-label="Close menu"
             onClick={() => setMenuOpen(false)}
           />
-          <aside className="relative h-full w-64">
+          <aside className="relative h-full w-72">
             <Sidebar onNavigate={() => setMenuOpen(false)} />
             <button
               type="button"
@@ -199,8 +199,8 @@ export default function AppShell({ title, section, children }) {
         </div>
       )}
 
-      <div className="lg:pl-64">
-        <header className="fixed left-0 right-0 top-0 z-40 flex h-[70px] items-center justify-between gap-4 bg-white/90 px-4 shadow-[0_1px_8px_rgba(7,28,140,0.06)] backdrop-blur-xl md:px-8 lg:left-64">
+      <div className="lg:pl-72">
+        <header className="fixed left-0 right-0 top-0 z-40 flex h-[70px] items-center justify-between gap-4 bg-white/90 px-4 shadow-[0_1px_8px_rgba(7,28,140,0.06)] backdrop-blur-xl md:px-8 lg:left-72">
           <div className="flex items-center gap-3">
             <button
               type="button"

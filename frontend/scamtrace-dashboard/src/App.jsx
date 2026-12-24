@@ -47,7 +47,7 @@ function App() {
   return (
     <>
       {/* These pages render their own light header or sidebar. */}
-      {!STANDALONE_PAGES.has(pathname) && !pathname.startsWith('/code-audit') && !pathname.startsWith('/c2') && !pathname.startsWith('/threats') && <NavBar />}
+      {!STANDALONE_PAGES.has(pathname) && !pathname.startsWith('/code-audit') && !pathname.startsWith('/c2') && !pathname.startsWith('/threats') && !pathname.startsWith('/admin') && <NavBar />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
