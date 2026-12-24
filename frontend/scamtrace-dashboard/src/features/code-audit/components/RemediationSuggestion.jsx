@@ -119,12 +119,44 @@ export default function RemediationSuggestion({ findingId }) {
             </p>
           )}
 
+          {suggestion.llm_metadata?.rag_patterns?.length > 0 && (
+            <div className="ca-remediation__rag">
+              <h5>Retrieved fix patterns</h5>
+              <ul>
+                {suggestion.llm_metadata.rag_patterns.map((pattern) => (
+                  <li key={pattern.pattern_id}>
+                    {pattern.cwe || 'CWE not recorded'}
+                    {' · '}
+                    {pattern.cve || 'CVE not recorded'}
+                    {' · score '}
+                    {typeof pattern.score === 'number' ? pattern.score.toFixed(3) : 'n/a'}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {!needsContext && (
             <PatchValidation
               key={suggestion.remediation_id}
               remediation={suggestion}
               onValidated={handleValidated}
             />
+          )}
+
+          {(suggestion.validation_status === 'FAILED' || suggestion.validation_status === 'ERROR') && (
+            <div className="ca-review__buttons">
+              <button type="button" className="ca-form__button ca-remediation__button"
+                      onClick={handleGenerate} disabled={loading}>
+                {loading ? 'Generating a new suggestion…' : 'Generate a new suggestion'}
+              </button>
+              <Link
+                className="ca-form__button ca-remediation__review-btn"
+                to={`/code-audit/remediations/${encodeURIComponent(suggestion.remediation_id)}/review`}
+              >
+                Revise on Analyst Review
+              </Link>
+            </div>
           )}
 
           <div className="ca-remediation__note" role="note">

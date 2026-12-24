@@ -26,6 +26,7 @@
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { localServiceUrl } from '../../../api/localServiceUrl.js';
 import {
   Search,
   ShieldAlert,
@@ -219,7 +220,7 @@ export default function UrlAnalyzer() {
     setResult(null);
 
     try {
-      const gatewayUrl = import.meta.env.VITE_GATEWAY_URL || 'http://localhost:5000';
+      const gatewayUrl = import.meta.env.VITE_GATEWAY_URL || localServiceUrl(5000);
       const c1Url = import.meta.env.VITE_C1_URL || 'http://localhost:8001';
 
       let response;

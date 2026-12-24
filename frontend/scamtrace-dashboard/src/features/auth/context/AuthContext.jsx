@@ -3,8 +3,9 @@ import api from '../../../api/api.js'
 import { AuthContext } from './authContext.js'
 
 /**
- * Session state restored from GET /auth/me. The JWT is an HttpOnly cookie, so the only
+ * Session state restored from GET /auth/session. The JWT is an HttpOnly cookie, so the only
  * client-side state is the safe user object; the gateway remains the security boundary.
+ * /auth/session returns 200 when nobody is signed in, so the login page does not log a 401.
  */
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
@@ -13,7 +14,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let active = true
     api
-      .get('/auth/me')
+      .get('/auth/session')
       .then(({ data }) => active && setUser(data.user))
       .catch(() => active && setUser(null))
       .finally(() => active && setLoading(false))
@@ -37,7 +38,7 @@ export function AuthProvider({ children }) {
 
   const refreshUser = useCallback(async () => {
     try {
-      const { data } = await api.get('/auth/me')
+      const { data } = await api.get('/auth/session')
       setUser(data.user)
       return data.user
     } catch {

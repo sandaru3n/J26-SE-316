@@ -39,6 +39,40 @@ app.get("/api/health", async (req, res) => {
   res.json({ status: "ok", database_connected: await ping() });
 });
 
+function healthUrl(base, fallback, path) {
+  const root = (base || fallback).replace(/\/+$/, "");
+  return root.endsWith(path) ? root : `${root}${path}`;
+}
+
+// C1_URL, C2_URL, C3_URL and C4_URL are service base URLs, the same values analysis calls use.
+const SERVICE_HEALTH = [
+  { id: "c1", url: healthUrl(process.env.C1_URL, "http://127.0.0.1:8001", "/health") },
+  { id: "c2", url: healthUrl(process.env.C2_URL, "http://127.0.0.1:8002", "/health") },
+  { id: "c3", url: healthUrl(process.env.C3_URL, "http://127.0.0.1:8003", "/health") },
+  { id: "c4", url: healthUrl(process.env.C4_URL, "http://127.0.0.1:8000", "/api/v1/health") },
+];
+
+async function probeService(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2500);
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    return response.ok ? "online" : "offline";
+  } catch {
+    return "offline";
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// The dashboard reads this instead of calling component ports from the browser.
+app.get("/api/health/services", async (req, res) => {
+  const entries = await Promise.all(
+    SERVICE_HEALTH.map(async (service) => [service.id, await probeService(service.url)])
+  );
+  res.json({ services: Object.fromEntries(entries) });
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
