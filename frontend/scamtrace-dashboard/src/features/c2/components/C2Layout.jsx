@@ -77,7 +77,7 @@ function SectionHeader({ theme, onThemeChange }) {
             <Radar className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h1 className="font-mono text-lg font-semibold tracking-tight text-[color:var(--c2-fg-strong)]">C2 · Content &amp; Behavior</h1>
+            <h1 className="font-mono text-lg font-semibold tracking-tight text-[color:var(--c2-fg-strong)]">Content &amp; Behavior</h1>
             <p className="text-xs text-[color:var(--c2-fg-muted)]">DOM structure · multilingual text (en / si / ta) · static JS behavior → one verdict</p>
           </div>
         </div>
@@ -131,7 +131,7 @@ function SectionHeader({ theme, onThemeChange }) {
 export default function C2Layout() {
   const [theme, setTheme] = useC2Theme()
   return (
-    <AppShell title="C2 · Content & Behavior">
+    <AppShell title="Content & Behavior">
       <DemoModeProvider>
         <div className="c2-console min-h-[calc(100vh-70px)] font-inter" data-c2-theme={theme}>
           <SectionHeader theme={theme} onThemeChange={setTheme} />

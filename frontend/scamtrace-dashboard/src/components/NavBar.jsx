@@ -6,8 +6,8 @@ import Logo from './Logo.jsx'
 
 const USER_LINKS = [
   { to: '/dashboard', label: 'Dashboard' },
-  { to: '/url-analyzer', label: 'Threat Analysis' },
-  { to: '/c2', label: 'C2 · Content & Behavior' },
+  { to: '/url-analyzer', label: 'URL & Domain Analyzer' },
+  { to: '/c2', label: 'Content & Behavior' },
   { to: '/social-visual-analysis', label: 'Social Visual Analysis' },
   { to: '/threats', label: 'Threats' },
   { to: '/code-audit', label: 'Repository Audit', end: true },

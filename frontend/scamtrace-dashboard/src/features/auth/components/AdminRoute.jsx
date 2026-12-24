@@ -8,16 +8,16 @@ export default function AdminRoute({ children }) {
   const { isAuthenticated, isAdmin, loading } = useAuth()
   const location = useLocation()
 
-  if (loading) return <AuthLoading />
+  if (loading) return <AuthLoading light />
   if (!isAuthenticated) return <Navigate to="/login" replace state={{ from: location }} />
   if (!isAdmin) {
     return (
-      <main className="flex-1 flex items-center justify-center px-4 py-16 bg-slate-950 text-slate-100">
-        <div className="max-w-md w-full bg-slate-900/80 border border-slate-800 rounded-xl p-8 text-center space-y-4">
-          <ShieldOff className="w-10 h-10 mx-auto text-red-400" />
-          <h1 className="text-xl font-semibold">Access denied</h1>
-          <p className="text-sm text-slate-400">This area is only available to administrators.</p>
-          <Link to="/dashboard" className="inline-block text-sm text-sky-400 hover:text-sky-300">
+      <main className="flex min-h-screen items-center justify-center bg-st-surface px-4 py-16 font-inter text-st-ink">
+        <div className="w-full max-w-md rounded-xl bg-white p-8 text-center shadow-sm ring-1 ring-st-container/60">
+          <ShieldOff className="mx-auto h-10 w-10 text-st-error" aria-hidden="true" />
+          <h1 className="mt-4 font-manrope text-xl font-bold text-st-navy">Access denied</h1>
+          <p className="mt-2 text-sm text-st-muted">This area is only available to administrators.</p>
+          <Link to="/dashboard" className="mt-5 inline-block text-sm font-semibold text-st-blue-dark hover:underline">
             Back to dashboard
           </Link>
         </div>

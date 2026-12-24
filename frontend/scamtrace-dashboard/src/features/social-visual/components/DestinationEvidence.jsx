@@ -10,7 +10,9 @@ export default function DestinationEvidence({ destination, step }) {
         <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6">
           {destination.screenshot
             ? <img src={destination.screenshot} alt="Destination webpage" className="w-full rounded-lg border border-st-container bg-st-low" />
-            : <NotAvailable>No screenshot ({destination.error_code || 'unknown error'}).</NotAvailable>}
+            : <NotAvailable>{destination.captured && !destination.error_code
+              ? 'Screenshot not stored with this saved result.'
+              : `No screenshot (${destination.error_code || 'unknown error'}).`}</NotAvailable>}
           <div className="space-y-3">
             <Field label="Original URL" mono>{destination.original_url}</Field>
             {destination.short_link && (
