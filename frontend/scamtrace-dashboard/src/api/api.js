@@ -1,9 +1,10 @@
 import axios from 'axios'
+import { localServiceUrl } from './localServiceUrl.js'
 
 // The session lives in an HttpOnly cookie set by the API Gateway; the browser sends it
 // automatically with withCredentials. No token is ever read or stored by JavaScript.
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || localServiceUrl(5000, '/api'),
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
 })

@@ -38,4 +38,18 @@ async function requireAuth(req, res, next) {
   next();
 }
 
-module.exports = { requireAuth };
+/** Load the session when a valid cookie is present. A missing session is not an error. */
+async function optionalAuth(req, res, next) {
+  if (!req.cookies?.[AUTH_COOKIE]) {
+    req.user = null;
+    return next();
+  }
+  try {
+    await requireAuth(req, res, next);
+  } catch {
+    req.user = null;
+    next();
+  }
+}
+
+module.exports = { requireAuth, optionalAuth };

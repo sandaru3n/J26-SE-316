@@ -144,6 +144,21 @@ export default function RemediationSuggestion({ findingId }) {
             />
           )}
 
+          {(suggestion.validation_status === 'FAILED' || suggestion.validation_status === 'ERROR') && (
+            <div className="ca-review__buttons">
+              <button type="button" className="ca-form__button ca-remediation__button"
+                      onClick={handleGenerate} disabled={loading}>
+                {loading ? 'Generating a new suggestion…' : 'Generate a new suggestion'}
+              </button>
+              <Link
+                className="ca-form__button ca-remediation__review-btn"
+                to={`/code-audit/remediations/${encodeURIComponent(suggestion.remediation_id)}/review`}
+              >
+                Revise on Analyst Review
+              </Link>
+            </div>
+          )}
+
           <div className="ca-remediation__note" role="note">
             <span className="ca-remediation__note-label">Note</span>
             <p>

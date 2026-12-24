@@ -92,7 +92,7 @@ export function ValidationChecks({ validation }) {
           </ul>
         </>
       )}
-      {validation.syntax_validation.errors.length > 0 && (
+      {validation.syntax_validation.valid === false && validation.syntax_validation.errors.length > 0 && (
         <p className="ca-detail__note">
           Syntax errors at candidate line(s):{' '}
           {validation.syntax_validation.errors.map((e) => e.line).join(', ')}

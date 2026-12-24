@@ -159,6 +159,12 @@ describe("login / session", () => {
     assert.equal(res.status, 401);
   });
 
+  test("9b. GET /auth/session without a cookie is 200 and signed out", async () => {
+    const res = await request("GET", "/api/auth/session");
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.body, { authenticated: false, user: null });
+  });
+
   test("10. logout clears the cookie", async () => {
     const res = await request("POST", "/api/auth/logout");
     assert.equal(res.status, 200);

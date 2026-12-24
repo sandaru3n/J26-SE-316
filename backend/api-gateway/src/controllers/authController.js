@@ -74,4 +74,9 @@ function me(req, res) {
   res.json({ user: req.user });
 }
 
-module.exports = { register, login, logout, me };
+/** GET /api/auth/session — 200 even when nobody is signed in, so the dashboard probe is not a 401. */
+function session(req, res) {
+  res.json({ authenticated: Boolean(req.user), user: req.user || null });
+}
+
+module.exports = { register, login, logout, me, session };
