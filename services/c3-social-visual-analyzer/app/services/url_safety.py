@@ -21,9 +21,11 @@ from app.utils.url_utils import normalize_evidence_url, url_hostname
 
 SOCIAL_MEDIA_DOMAINS = frozenset({
     "facebook.com", "fb.com", "fb.me", "fb.watch", "messenger.com",
-    "instagram.com", "threads.net", "x.com", "twitter.com",
+    "instagram.com", "instagr.am", "cdninstagram.com", "threads.net", "threads.com", "fbcdn.net",
+    "x.com", "twitter.com", "t.co", "twimg.com",
     "tiktok.com", "linkedin.com", "youtube.com", "youtu.be",
     "reddit.com", "redd.it", "whatsapp.com", "wa.me", "t.me", "telegram.org", "telegram.me",
+    "pinterest.com", "pin.it", "pinimg.com",
 })
 _LOCAL_NAMES = (".localhost", ".local", ".internal", ".home.arpa", ".lan")
 
@@ -50,7 +52,10 @@ class HostDecision:
 
 
 def is_social_media_host(host: str) -> bool:
-    return any(host == domain or host.endswith("." + domain) for domain in SOCIAL_MEDIA_DOMAINS)
+    if any(host == domain or host.endswith("." + domain) for domain in SOCIAL_MEDIA_DOMAINS):
+        return True
+    labels = host.split(".")
+    return "pinterest" in labels[:-1]
 
 
 class UrlSafetyPolicy:

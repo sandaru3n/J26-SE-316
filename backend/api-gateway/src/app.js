@@ -14,6 +14,7 @@ const adminRoutes = require("./routes/adminRoutes");
 const analysisRoutes = require("./routes/analysisRoutes");
 const authRoutes = require("./routes/authRoutes");
 const codeAuditRoutes = require("./routes/codeAuditRoutes");
+const socialVisualRoutes = require("./routes/socialVisualRoutes");
 const userRoutes = require("./routes/userRoutes");
 
 const app = express();
@@ -28,7 +29,11 @@ const DEV_LOCALHOST_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
 const allowedOrigins = isProduction ? frontendOrigins : [...frontendOrigins, DEV_LOCALHOST_ORIGIN];
 
 app.use(cors({ origin: allowedOrigins, credentials: true }));
-app.use(express.json({ limit: "100kb" }));
+// Social visual results carry the analysis evidence, so that route accepts a larger JSON body.
+app.use((req, res, next) => {
+  const limit = req.path.startsWith("/api/social-visual") ? "2mb" : "100kb";
+  express.json({ limit })(req, res, next);
+});
 app.use(cookieParser());
 
 app.get("/", (req, res) => {
@@ -77,6 +82,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/analysis", analysisRoutes);
+app.use("/api/social-visual", socialVisualRoutes);
 app.use("/api/code-audit", codeAuditRoutes);
 
 // Legacy multi-component endpoint, now authenticated and stored like POST /api/analysis.

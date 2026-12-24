@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BarChart3, Database, DownloadCloud, ExternalLink, Eye, ImageOff, Link2, Loader2, Search } from 'lucide-react'
 import AppShell from '../../../components/AppShell.jsx'
-import { analyzePostStream, dataUrlToFile, fetchSocialPost } from '../api/socialVisualApi.js'
+import { analyzePostStream, dataUrlToFile, fetchSocialPost, saveSocialVisualResult } from '../api/socialVisualApi.js'
 import AnalysisProgress from '../components/AnalysisProgress.jsx'
 import BrandAnalysisCard from '../components/BrandAnalysisCard.jsx'
 import ConsistencyAnalysis from '../components/ConsistencyAnalysis.jsx'
@@ -24,7 +25,7 @@ const TABS = [
   { id: 'dataset', label: 'Dataset', icon: Database },
   { id: 'models', label: 'Model Results', icon: BarChart3 },
 ]
-const PLATFORMS = ['facebook', 'instagram', 'x', 'tiktok', 'whatsapp', 'telegram', 'reddit', 'linkedin', 'youtube', 'other']
+const PLATFORMS = ['facebook', 'instagram', 'threads', 'x', 'tiktok', 'whatsapp', 'telegram', 'reddit', 'pinterest', 'linkedin', 'youtube', 'other']
 const RESULT_SECTIONS = [
   ['summary', 'Summary'], ['category', 'Category'], ['input', 'Input'], ['ocr', 'OCR'], ['text', 'Text'],
   ['brand', 'Brand'], ['logos', 'Logos'], ['destination', 'Destination'], ['visual', 'Visual'],
@@ -89,6 +90,8 @@ export default function SocialVisualAnalysis() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
+  const [savedId, setSavedId] = useState('')
+  const [saveNote, setSaveNote] = useState('')
   const [liveSteps, setLiveSteps] = useState([])
 
   const resultsRef = useRef(null)
@@ -101,10 +104,26 @@ export default function SocialVisualAnalysis() {
 
   async function runAnalysis(input) {
     setResult(null)
+    setSavedId('')
+    setSaveNote('')
     setLiveSteps([])
     setLoading(true)
     try {
-      setResult(await analyzePostStream(input, (step) => setLiveSteps((steps) => [...steps.filter((s) => s.key !== step.key), step])))
+      const analysis = await analyzePostStream(input, (step) => setLiveSteps((steps) => [...steps.filter((s) => s.key !== step.key), step]))
+      setResult(analysis)
+      try {
+        const saved = await saveSocialVisualResult({
+          platform: input.platform,
+          postText: input.postText,
+          embeddedUrl: input.embeddedUrl,
+          sourceUrl: fetched?.permalink || postUrl.trim(),
+          result: analysis,
+        })
+        setSavedId(saved.result_id)
+        setSaveNote('Saved. You can open it again from Threats.')
+      } catch (saveError) {
+        setSaveNote(saveError.message)
+      }
     } catch (err) {
       setError(err.message)
     } finally {
@@ -178,14 +197,14 @@ export default function SocialVisualAnalysis() {
                 </span>
                 <div>
                   <h2 className="font-manrope text-lg font-semibold text-st-navy">Fetch a Social Post</h2>
-                  <p className="text-xs text-st-muted">Paste a public Reddit or Facebook post URL to extract its details for preview.</p>
+                  <p className="text-xs text-st-muted">Paste a public Reddit, Facebook, Instagram, Threads, Pinterest or X post URL to extract its details for preview.</p>
                 </div>
               </div>
               <label className="block">
-                <span className={labelClass}>Social post URL (Reddit or Facebook)</span>
+                <span className={labelClass}>Social post URL (Reddit, Facebook, Instagram, Threads, Pinterest or X)</span>
                 <div className="mt-1 flex flex-col sm:flex-row gap-3">
                   <input type="text" value={postUrl} onChange={(e) => setPostUrl(e.target.value)}
-                         placeholder="https://www.reddit.com/r/Scams/comments/... or https://www.facebook.com/<page>/posts/..."
+                         placeholder="https://www.instagram.com/p/... or https://www.threads.com/@<user>/post/... or https://x.com/<user>/status/..."
                          className={`flex-1 font-mono ${inputClass}`} />
                   <button type="submit" disabled={busy || !postUrl.trim()} className={primaryButton}>
                     {fetching ? <Loader2 className="w-4 h-4 animate-spin" /> : <DownloadCloud className="w-4 h-4" />} Fetch
@@ -194,7 +213,7 @@ export default function SocialVisualAnalysis() {
               </label>
               <p className="text-[11px] text-st-muted">
                 {fetching ? 'Opening the post and extracting its text, embedded URL and image…'
-                  : 'Extracts the post text, embedded URL and image for preview. Facebook works only for public posts visible without login.'}
+                  : 'Extracts the post text, embedded URL and image for preview. Facebook, Instagram, Threads, Pinterest and X work only for public posts visible without login.'}
               </p>
             </form>
 
@@ -292,6 +311,12 @@ export default function SocialVisualAnalysis() {
 
             {result && (
               <div ref={resultsRef} className="scroll-mt-24 space-y-6">
+                {saveNote && (
+                  <p className="rounded-lg bg-st-low p-4 text-sm text-st-navy">
+                    {saveNote}{' '}
+                    {savedId && <Link to={`/threats/${savedId}`} className="font-semibold text-st-blue-dark hover:underline">View saved result</Link>}
+                  </p>
+                )}
                 <ResultNav />
                 <div className="st-stagger space-y-6">
                   <Anchor id="summary"><ThreatAssessment assessment={result.assessment} disclaimer={result.disclaimer} /></Anchor>

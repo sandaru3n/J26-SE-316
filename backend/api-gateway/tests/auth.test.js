@@ -27,6 +27,7 @@ async function cleanup() {
   const owned = "SELECT id FROM users WHERE email LIKE $1";
   await query(`DELETE FROM analysis_records WHERE user_id IN (${owned})`, [`%@${TEST_DOMAIN}`]);
   await query(`DELETE FROM code_audit_scans WHERE user_id IN (${owned})`, [`%@${TEST_DOMAIN}`]);
+  await query(`DELETE FROM social_visual_results WHERE user_id IN (${owned})`, [`%@${TEST_DOMAIN}`]);
   await query("DELETE FROM users WHERE email LIKE $1", [`%@${TEST_DOMAIN}`]);
 }
 

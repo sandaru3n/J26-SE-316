@@ -28,6 +28,8 @@ const C2ScanDetail = lazy(() => import('./features/c2/pages/C2ScanDetail.jsx'))
 
 // C3 — Social Media & Web Visual Threat Analyzer
 import SocialVisualAnalysis from './features/social-visual/pages/SocialVisualAnalysis.jsx'
+import ThreatDetail from './features/threats/pages/ThreatDetail.jsx'
+import Threats from './features/threats/pages/Threats.jsx'
 
 // C4 — Code Quality & Vulnerability Auditor
 import AuditProgress from './features/code-audit/pages/AuditProgress.jsx'
@@ -37,7 +39,7 @@ import RepositoryAudit from './features/code-audit/pages/RepositoryAudit.jsx'
 import VulnerabilityReport from './features/code-audit/pages/VulnerabilityReport.jsx'
 
 const protect = (element) => <ProtectedRoute>{element}</ProtectedRoute>
-const STANDALONE_PAGES = new Set(['/', '/login', '/register', '/dashboard', '/profile', '/history', '/url-analyzer', '/social-visual-analysis'])
+const STANDALONE_PAGES = new Set(['/', '/login', '/register', '/dashboard', '/profile', '/history', '/url-analyzer', '/social-visual-analysis', '/threats'])
 
 function App() {
   const { pathname } = useLocation()
@@ -45,7 +47,7 @@ function App() {
   return (
     <>
       {/* These pages render their own light header or sidebar. */}
-      {!STANDALONE_PAGES.has(pathname) && !pathname.startsWith('/code-audit') && !pathname.startsWith('/c2') && <NavBar />}
+      {!STANDALONE_PAGES.has(pathname) && !pathname.startsWith('/code-audit') && !pathname.startsWith('/c2') && !pathname.startsWith('/threats') && <NavBar />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
@@ -72,6 +74,8 @@ function App() {
 
         {/* C3 — Social Media & Web Visual Threat Analyzer */}
         <Route path="/social-visual-analysis" element={protect(<SocialVisualAnalysis />)} />
+        <Route path="/threats" element={<Threats />} />
+        <Route path="/threats/:resultId" element={<ThreatDetail />} />
 
         {/* C4 — Code Quality & Vulnerability Auditor */}
         <Route path="/code-audit" element={protect(<RepositoryAudit />)} />

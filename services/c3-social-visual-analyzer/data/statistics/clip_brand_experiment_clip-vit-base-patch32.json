@@ -5,14 +5,18 @@
     "1and1ionos",
     "absa",
     "adobe",
+    "airbnb",
     "alibaba",
+    "aliexpress",
     "amazon",
     "anzbank",
     "aol",
     "apple",
+    "aramex",
     "aruba",
     "att",
     "auid",
+    "auspost",
     "bancaintesasanpaolo",
     "bancoindustrial",
     "bancoitau",
@@ -22,13 +26,20 @@
     "banquepostale",
     "banreservas",
     "bantrab",
+    "barclays",
     "bdobank",
     "biglobe",
     "bimcell",
+    "binance",
+    "bookingcom",
     "bperbanca",
+    "bradesco",
     "bt",
+    "bybit",
+    "cashapp",
     "chainlink",
     "chase",
+    "cibc",
     "citibank",
     "citizensbank",
     "coinbase",
@@ -42,25 +53,32 @@
     "discord",
     "dkb",
     "docusign",
+    "dropbox",
     "ebay",
     "facebook",
+    "fedex",
     "garanti",
     "google",
     "govau",
     "hdfcbank",
     "hnb",
+    "hsbc",
     "impotsgouv",
     "instagram",
+    "irs",
+    "kroger",
     "leboncoin",
     "linkedin",
     "madeinchina",
     "metamask",
     "microsoft",
     "mtbank",
+    "nationalaustraliabank",
     "nationstrust",
     "ndbbank",
     "netflix",
     "nfcu",
+    "nike",
     "office365",
     "opensea",
     "orange",
@@ -69,25 +87,33 @@
     "postbank",
     "posteitaliane",
     "rakuten",
+    "roblox",
+    "royalmail",
     "sampathbank",
     "santander",
     "sbbch",
     "sbi",
     "seylanbank",
     "sfrfr",
+    "shein",
     "sltmobitel",
     "smbc",
     "sparkasse",
+    "spotify",
     "square",
     "steam",
     "swisspost",
     "telekom",
+    "temu",
     "trustwallet",
     "unionbankph",
     "uniswap",
     "ups",
+    "usaa",
     "usps",
+    "walmart",
     "wellsfargo",
+    "westernunion",
     "whatsapp",
     "xfinity",
     "yahoo",
@@ -112,23 +138,23 @@
     ]
   },
   "selected_mode": "text",
-  "selected_threshold": 0.42,
+  "selected_threshold": 0.36,
   "threshold_selection": "max open-set F1 on Zenodo calibration split with unknown rejection >= 0.9",
   "mode_candidates": {
     "text": {
-      "threshold": 0.42,
+      "threshold": 0.36,
       "calibration_f1": 0.2544,
-      "calibration_top1": 0.1966
+      "calibration_top1": 0.188
     },
     "logo": {
-      "threshold": 0.88,
-      "calibration_f1": 0.1955,
-      "calibration_top1": 0.141
+      "threshold": 0.99,
+      "calibration_f1": -1.0,
+      "calibration_top1": 0.1282
     },
     "fused": {
-      "threshold": 0.68,
-      "calibration_f1": 0.2097,
-      "calibration_top1": 0.1624
+      "threshold": 0.91,
+      "calibration_f1": 0.1462,
+      "calibration_top1": 0.1538
     }
   },
   "seed": 42,
@@ -142,8 +168,8 @@
       "hipercard": 3,
       "genericcrypto": 1
     },
-    "official_homepages": 80,
-    "dataset_post_images": 1019,
+    "official_homepages": 110,
+    "dataset_post_images": 1405,
     "dataset_website_screenshots": 4
   },
   "results": {
@@ -152,13 +178,13 @@
         "n": 250,
         "n_known": 234,
         "n_unknown": 16,
-        "closed_set_top1": 0.2393,
-        "closed_set_top3": 0.3504,
-        "closed_set_top5": 0.4103,
-        "open_set_accuracy": 0.248,
-        "precision": 0.8679,
-        "recall": 0.1966,
-        "f1": 0.3206,
+        "closed_set_top1": 0.2137,
+        "closed_set_top3": 0.3462,
+        "closed_set_top5": 0.3718,
+        "open_set_accuracy": 0.244,
+        "precision": 0.8036,
+        "recall": 0.1923,
+        "f1": 0.3103,
         "unknown_rejection_rate": 1.0,
         "per_brand_recall": {
           "adobe": {
@@ -262,9 +288,9 @@
             "recall": 0.0
           },
           "dhl": {
-            "correct": 2,
+            "correct": 1,
             "n": 7,
-            "recall": 0.2857
+            "recall": 0.1429
           },
           "discord": {
             "correct": 0,
@@ -432,14 +458,14 @@
         "n": 250,
         "n_known": 234,
         "n_unknown": 16,
-        "closed_set_top1": 0.1624,
+        "closed_set_top1": 0.1496,
         "closed_set_top3": 0.1795,
-        "closed_set_top5": 0.2094,
-        "open_set_accuracy": 0.184,
-        "precision": 0.8857,
-        "recall": 0.1325,
-        "f1": 0.2305,
-        "unknown_rejection_rate": 0.9375,
+        "closed_set_top5": 0.1966,
+        "open_set_accuracy": 0.116,
+        "precision": 0.1833,
+        "recall": 0.094,
+        "f1": 0.1243,
+        "unknown_rejection_rate": 0.4375,
         "per_brand_recall": {
           "adobe": {
             "correct": 0,
@@ -557,9 +583,9 @@
             "recall": 0.0
           },
           "facebook": {
-            "correct": 4,
+            "correct": 3,
             "n": 13,
-            "recall": 0.3077
+            "recall": 0.2308
           },
           "google": {
             "correct": 0,
@@ -597,9 +623,9 @@
             "recall": 0.0
           },
           "microsoft": {
-            "correct": 22,
+            "correct": 16,
             "n": 48,
-            "recall": 0.4583
+            "recall": 0.3333
           },
           "mtbank": {
             "correct": 0,
@@ -607,9 +633,9 @@
             "recall": 0.0
           },
           "netflix": {
-            "correct": 3,
+            "correct": 1,
             "n": 3,
-            "recall": 1.0
+            "recall": 0.3333
           },
           "office365": {
             "correct": 0,
@@ -712,14 +738,14 @@
         "n": 250,
         "n_known": 234,
         "n_unknown": 16,
-        "closed_set_top1": 0.2179,
-        "closed_set_top3": 0.2607,
-        "closed_set_top5": 0.2692,
-        "open_set_accuracy": 0.204,
-        "precision": 0.9231,
-        "recall": 0.1538,
-        "f1": 0.2637,
-        "unknown_rejection_rate": 0.9375,
+        "closed_set_top1": 0.2009,
+        "closed_set_top3": 0.2436,
+        "closed_set_top5": 0.2607,
+        "open_set_accuracy": 0.16,
+        "precision": 0.3059,
+        "recall": 0.1111,
+        "f1": 0.163,
+        "unknown_rejection_rate": 0.875,
         "per_brand_recall": {
           "adobe": {
             "correct": 0,
@@ -832,14 +858,14 @@
             "recall": 0.0
           },
           "dkb": {
-            "correct": 2,
+            "correct": 0,
             "n": 3,
-            "recall": 0.6667
+            "recall": 0.0
           },
           "facebook": {
-            "correct": 6,
+            "correct": 3,
             "n": 13,
-            "recall": 0.4615
+            "recall": 0.2308
           },
           "google": {
             "correct": 0,
@@ -877,9 +903,9 @@
             "recall": 0.0
           },
           "microsoft": {
-            "correct": 22,
+            "correct": 18,
             "n": 48,
-            "recall": 0.4583
+            "recall": 0.375
           },
           "mtbank": {
             "correct": 0,
@@ -887,9 +913,9 @@
             "recall": 0.0
           },
           "netflix": {
-            "correct": 3,
+            "correct": 2,
             "n": 3,
-            "recall": 1.0
+            "recall": 0.6667
           },
           "office365": {
             "correct": 0,
@@ -993,9 +1019,9 @@
       "n": 250,
       "n_known": 234,
       "n_unknown": 16,
-      "closed_set_top1": 0.1966,
-      "closed_set_top3": 0.3675,
-      "closed_set_top5": 0.4017,
+      "closed_set_top1": 0.188,
+      "closed_set_top3": 0.3333,
+      "closed_set_top5": 0.3846,
       "open_set_accuracy": 0.204,
       "precision": 0.7347,
       "recall": 0.1538,
@@ -1250,16 +1276,16 @@
       }
     },
     "official_homepages": {
-      "n": 80,
-      "n_known": 80,
+      "n": 110,
+      "n_known": 110,
       "n_unknown": 0,
-      "closed_set_top1": 0.65,
-      "closed_set_top3": 0.7875,
-      "closed_set_top5": 0.8625,
-      "open_set_accuracy": 0.5875,
-      "precision": 0.8704,
-      "recall": 0.5875,
-      "f1": 0.7015,
+      "closed_set_top1": 0.6364,
+      "closed_set_top3": 0.7455,
+      "closed_set_top5": 0.7727,
+      "open_set_accuracy": 0.5727,
+      "precision": 0.8514,
+      "recall": 0.5727,
+      "f1": 0.6848,
       "unknown_rejection_rate": null,
       "per_brand_recall": {
         "1and1ionos": {
@@ -1277,10 +1303,20 @@
           "n": 1,
           "recall": 0.0
         },
+        "airbnb": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
         "alibaba": {
           "correct": 1,
           "n": 1,
           "recall": 1.0
+        },
+        "aliexpress": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
         },
         "amazon": {
           "correct": 1,
@@ -1302,6 +1338,11 @@
           "n": 1,
           "recall": 1.0
         },
+        "aramex": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
         "aruba": {
           "correct": 1,
           "n": 1,
@@ -1317,10 +1358,25 @@
           "n": 1,
           "recall": 0.0
         },
+        "auspost": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
         "bancaintesasanpaolo": {
           "correct": 1,
           "n": 1,
           "recall": 1.0
+        },
+        "bancoindustrial": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "bancoitau": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
         },
         "bancolombia": {
           "correct": 0,
@@ -1347,6 +1403,16 @@
           "n": 1,
           "recall": 1.0
         },
+        "bantrab": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
+        "barclays": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
         "biglobe": {
           "correct": 0,
           "n": 1,
@@ -1357,15 +1423,35 @@
           "n": 1,
           "recall": 0.0
         },
+        "binance": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
+        "bookingcom": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
         "bperbanca": {
           "correct": 0,
           "n": 1,
           "recall": 0.0
         },
+        "bradesco": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
         "bt": {
           "correct": 0,
           "n": 1,
           "recall": 0.0
+        },
+        "cashapp": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
         },
         "chainlink": {
           "correct": 1,
@@ -1378,6 +1464,11 @@
           "recall": 1.0
         },
         "citibank": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "citizensbank": {
           "correct": 0,
           "n": 1,
           "recall": 0.0
@@ -1432,15 +1523,25 @@
           "n": 1,
           "recall": 0.0
         },
-        "ebay": {
-          "correct": 0,
+        "dropbox": {
+          "correct": 1,
           "n": 1,
-          "recall": 0.0
+          "recall": 1.0
+        },
+        "ebay": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
         },
         "facebook": {
           "correct": 0,
           "n": 1,
           "recall": 0.0
+        },
+        "fedex": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
         },
         "garanti": {
           "correct": 1,
@@ -1463,6 +1564,11 @@
           "recall": 1.0
         },
         "hnb": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
+        "hsbc": {
           "correct": 0,
           "n": 1,
           "recall": 0.0
@@ -1477,10 +1583,20 @@
           "n": 1,
           "recall": 1.0
         },
-        "leboncoin": {
+        "irs": {
           "correct": 0,
           "n": 1,
           "recall": 0.0
+        },
+        "kroger": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "leboncoin": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
         },
         "linkedin": {
           "correct": 1,
@@ -1507,6 +1623,11 @@
           "n": 1,
           "recall": 0.0
         },
+        "nationalaustraliabank": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
         "nationstrust": {
           "correct": 0,
           "n": 1,
@@ -1526,6 +1647,11 @@
           "correct": 1,
           "n": 1,
           "recall": 1.0
+        },
+        "nike": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
         },
         "office365": {
           "correct": 1,
@@ -1567,6 +1693,16 @@
           "n": 1,
           "recall": 1.0
         },
+        "roblox": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
+        "royalmail": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
         "sampathbank": {
           "correct": 0,
           "n": 1,
@@ -1597,6 +1733,11 @@
           "n": 1,
           "recall": 1.0
         },
+        "shein": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
         "sltmobitel": {
           "correct": 1,
           "n": 1,
@@ -1611,6 +1752,11 @@
           "correct": 1,
           "n": 1,
           "recall": 1.0
+        },
+        "spotify": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
         },
         "square": {
           "correct": 0,
@@ -1632,12 +1778,32 @@
           "n": 1,
           "recall": 1.0
         },
+        "temu": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "trustwallet": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "unionbankph": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
         "uniswap": {
           "correct": 0,
           "n": 1,
           "recall": 0.0
         },
         "usps": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "walmart": {
           "correct": 1,
           "n": 1,
           "recall": 1.0
@@ -1647,7 +1813,17 @@
           "n": 1,
           "recall": 1.0
         },
+        "westernunion": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
         "whatsapp": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "xfinity": {
           "correct": 0,
           "n": 1,
           "recall": 0.0
@@ -1665,62 +1841,169 @@
       }
     },
     "manual_posts_out_of_catalog": {
-      "n": 9,
+      "n": 13,
       "n_known": 0,
-      "n_unknown": 9,
+      "n_unknown": 13,
       "closed_set_top1": null,
       "closed_set_top3": null,
       "closed_set_top5": null,
-      "open_set_accuracy": 0.6667,
+      "open_set_accuracy": 0.6154,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "unknown_rejection_rate": 0.6667,
+      "unknown_rejection_rate": 0.6154,
       "per_brand_recall": {}
+    },
+    "manual_posts_in_catalog": {
+      "n": 13,
+      "n_known": 13,
+      "n_unknown": 0,
+      "closed_set_top1": 0.6154,
+      "closed_set_top3": 0.6154,
+      "closed_set_top5": 0.6923,
+      "open_set_accuracy": 0.6154,
+      "precision": 0.8,
+      "recall": 0.6154,
+      "f1": 0.6957,
+      "unknown_rejection_rate": null,
+      "per_brand_recall": {
+        "amazon": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
+        "bankofceylon": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "bybit": {
+          "correct": 0,
+          "n": 2,
+          "recall": 0.0
+        },
+        "cashapp": {
+          "correct": 2,
+          "n": 2,
+          "recall": 1.0
+        },
+        "dialogaxiata": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
+        "hnb": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "kroger": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        },
+        "nike": {
+          "correct": 2,
+          "n": 2,
+          "recall": 1.0
+        },
+        "paypal": {
+          "correct": 0,
+          "n": 1,
+          "recall": 0.0
+        },
+        "walmart": {
+          "correct": 1,
+          "n": 1,
+          "recall": 1.0
+        }
+      }
     }
   },
   "dataset_predictions": {
-    "accepted": 87,
-    "rejected_unknown": 936,
+    "accepted": 210,
+    "rejected_unknown": 1199,
     "accepted_by_brand": {
-      "sltmobitel": 3,
-      "commonwealthbank": 1,
-      "amazon": 3,
-      "auid": 2,
-      "instagram": 12,
+      "sltmobitel": 4,
+      "commonwealthbank": 4,
+      "amazon": 4,
+      "walmart": 7,
+      "banreservas": 4,
+      "auid": 1,
+      "square": 1,
       "creditagricole": 4,
       "hnb": 1,
+      "instagram": 14,
       "yamatotransport": 5,
-      "netflix": 2,
-      "ups": 5,
+      "netflix": 4,
       "biglobe": 1,
+      "nike": 3,
       "sparkasse": 1,
       "swisspost": 2,
       "bancolombia": 3,
       "opensea": 2,
-      "apple": 3,
-      "banreservas": 3,
+      "ups": 4,
+      "apple": 1,
+      "usaa": 5,
       "bimcell": 1,
-      "facebook": 2,
+      "facebook": 4,
+      "shein": 4,
       "bankofceylon": 1,
+      "royalmail": 2,
+      "kroger": 4,
+      "discord": 3,
       "smbc": 3,
+      "roblox": 5,
       "banquepostale": 2,
-      "steam": 1,
-      "aol": 1,
-      "wellsfargo": 2,
-      "square": 1,
+      "steam": 8,
+      "aol": 7,
+      "spotify": 2,
       "uniswap": 1,
       "usps": 2,
-      "ebay": 1,
-      "madeinchina": 3,
-      "discord": 1,
-      "google": 1,
+      "ebay": 2,
+      "dropbox": 1,
+      "madeinchina": 4,
+      "bookingcom": 1,
+      "fedex": 2,
+      "google": 2,
       "absa": 2,
+      "bancaintesasanpaolo": 1,
       "mtbank": 1,
-      "metamask": 2,
+      "metamask": 6,
       "govau": 2,
-      "orange": 2,
-      "nfcu": 2
+      "aliexpress": 4,
+      "orange": 3,
+      "wellsfargo": 3,
+      "garanti": 1,
+      "nfcu": 3,
+      "airbnb": 2,
+      "temu": 1,
+      "unionbankph": 1,
+      "docusign": 3,
+      "dialogaxiata": 1,
+      "auspost": 1,
+      "cashapp": 2,
+      "telekom": 2,
+      "citizensbank": 1,
+      "aruba": 1,
+      "sfrfr": 1,
+      "alibaba": 1,
+      "sampathbank": 1,
+      "trustwallet": 4,
+      "coinbase": 3,
+      "bybit": 2,
+      "sbi": 1,
+      "yahoo": 4,
+      "microsoft": 2,
+      "bt": 1,
+      "att": 4,
+      "bancoitau": 2,
+      "adobe": 2,
+      "ndbbank": 1,
+      "xfinity": 1,
+      "paypal": 1,
+      "dhl": 1,
+      "citibank": 1
     },
     "metadata_rows_updated": 0
   },
@@ -1729,6 +2012,6 @@
     "eval_predictions": "data/statistics/clip_brand_eval_predictions_clip-vit-base-patch32.jsonl",
     "embeddings": "models/clip_brand/clip-vit-base-patch32/"
   },
-  "runtime_seconds": 167.6,
-  "created_at": "2026-10-18T06:27:38.950538+00:00"
+  "runtime_seconds": 324.6,
+  "created_at": "2026-12-22T19:08:48.745898+00:00"
 }

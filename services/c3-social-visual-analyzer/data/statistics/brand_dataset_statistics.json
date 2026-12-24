@@ -1,39 +1,39 @@
 {
-  "generated_at": "2026-10-18T06:12:15.492448+00:00",
-  "brands_in_catalog": 92,
-  "classes": 92,
-  "primary_logos_on_disk": 91,
-  "normalized_logos_on_disk": 91,
-  "screenshots_on_disk": 81,
-  "catalog_with_primary_file": 91,
-  "catalog_with_normalized_file": 91,
-  "catalog_with_screenshot_file": 81,
-  "logo_annotations": 90,
-  "logo_boxes": 90,
-  "brands_in_splits": 90,
+  "generated_at": "2026-12-20T12:26:41.950218+00:00",
+  "brands_in_catalog": 120,
+  "classes": 120,
+  "primary_logos_on_disk": 118,
+  "normalized_logos_on_disk": 118,
+  "screenshots_on_disk": 114,
+  "catalog_with_primary_file": 118,
+  "catalog_with_normalized_file": 118,
+  "catalog_with_screenshot_file": 114,
+  "logo_annotations": 116,
+  "logo_boxes": 116,
+  "brands_in_splits": 116,
   "split_counts": {
-    "train": 63,
-    "val": 14,
-    "test": 13
+    "train": 81,
+    "val": 18,
+    "test": 17
   },
   "categories": {
-    "Finance": 46,
-    "Computers Electronics and Technology": 11,
-    "Telecommunications": 9,
-    "Other": 8,
-    "eCommerce and Shopping": 5,
-    "Shipping and Logistics": 5,
+    "Finance": 57,
+    "Other": 13,
+    "Computers Electronics and Technology": 12,
+    "eCommerce and Shopping": 11,
+    "Telecommunications": 10,
+    "Shipping and Logistics": 9,
     "Social Media Networks": 4,
     "Email": 4
   },
   "status_counts": {
-    "normalized": 90,
-    "metadata_only": 1,
-    "duplicate_logo": 1
+    "normalized": 116,
+    "duplicate_logo": 2,
+    "screenshot_collected": 2
   },
-  "bbox_area_px_min": 2112,
+  "bbox_area_px_min": 1176,
   "bbox_area_px_max": 65536,
-  "bbox_area_px_mean": 28710.12,
+  "bbox_area_px_mean": 30420.07,
   "checklist": {
     "title": "Brand Reference + Annotation Dataset",
     "done_count": 11,
@@ -92,6 +92,6 @@
         "done": true
       }
     ],
-    "updated_at": "2026-10-18T06:12:15.399567+00:00"
+    "updated_at": "2026-12-20T12:26:41.839616+00:00"
   }
 }

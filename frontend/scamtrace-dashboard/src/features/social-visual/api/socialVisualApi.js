@@ -1,4 +1,5 @@
 // API client for the C3 Social Media & Web Visual Threat Analyzer service.
+import api, { getErrorMessage } from '../../../api/api.js'
 
 const C3_BASE_URL = import.meta.env.VITE_C3_URL || 'http://localhost:8003'
 
@@ -82,7 +83,7 @@ export async function analyzePostStream(input, onStep) {
   }
 }
 
-/** POST C3 /api/v1/social/fetch-post — post text, embedded URL and image of a public Reddit or Facebook post. */
+/** POST C3 /api/v1/social/fetch-post — post text, embedded URL and image of a public Reddit, Facebook, Instagram, Threads, Pinterest or X post. */
 export function fetchSocialPost(url) {
   return request('/api/v1/social/fetch-post', {
     method: 'POST',
@@ -94,6 +95,49 @@ export function fetchSocialPost(url) {
 export async function dataUrlToFile(dataUrl, filename) {
   const blob = await (await fetch(dataUrl)).blob()
   return new File([blob], filename, { type: blob.type })
+}
+
+/** Drop images and screenshots before a result is stored. */
+export function withoutMedia(value) {
+  if (typeof value === 'string') return value.startsWith('data:') ? null : value
+  if (Array.isArray(value)) return value.map(withoutMedia)
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutMedia(item)]))
+  }
+  return value
+}
+
+export async function saveSocialVisualResult({ platform, postText, embeddedUrl, sourceUrl, result }) {
+  try {
+    const response = await api.post('/social-visual/results', {
+      platform,
+      postText,
+      embeddedUrl,
+      sourceUrl,
+      result: withoutMedia(result),
+    })
+    return response.data.result
+  } catch (error) {
+    throw new SocialVisualApiError(getErrorMessage(error, 'The analysis finished, but it could not be saved.'), error.response?.status || 0)
+  }
+}
+
+export async function listSocialVisualResults() {
+  try {
+    const response = await api.get('/social-visual/results')
+    return response.data.results
+  } catch (error) {
+    throw new SocialVisualApiError(getErrorMessage(error, 'Could not load saved social visual results.'), error.response?.status || 0)
+  }
+}
+
+export async function getSocialVisualResult(resultId) {
+  try {
+    const response = await api.get(`/social-visual/results/${encodeURIComponent(resultId)}`)
+    return response.data.result
+  } catch (error) {
+    throw new SocialVisualApiError(getErrorMessage(error, 'Could not load this social visual result.'), error.response?.status || 0)
+  }
 }
 
 export const getDatasetStatistics = () => request('/api/v1/dataset/statistics')

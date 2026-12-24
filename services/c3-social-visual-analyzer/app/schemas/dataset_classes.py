@@ -92,6 +92,7 @@ class Platform(str, Enum):
 
     FACEBOOK = "facebook"
     INSTAGRAM = "instagram"
+    THREADS = "threads"
     X = "x"
     TIKTOK = "tiktok"
     YOUTUBE = "youtube"
@@ -99,6 +100,7 @@ class Platform(str, Enum):
     TELEGRAM = "telegram"
     WHATSAPP = "whatsapp"
     REDDIT = "reddit"
+    PINTEREST = "pinterest"
     WEBSITE = "website"
     OTHER = "other"
     UNKNOWN = "unknown"
