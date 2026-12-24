@@ -63,8 +63,9 @@ class RedditFetchError(ServiceError):
 class InvalidRedditUrlError(ServiceError):
     code = "INVALID_REDDIT_URL"
     status_code = 400
-    default_message = ("Enter a Reddit or Facebook post URL, e.g. https://www.reddit.com/r/Scams/comments/abc123/... "
-                       "or https://www.facebook.com/<page>/posts/<id>")
+    default_message = ("Enter a Reddit, Facebook, Instagram, Threads, Pinterest or X post URL, e.g. https://www.reddit.com/r/Scams/comments/abc123/..., "
+                       "https://www.facebook.com/<page>/posts/<id>, https://www.instagram.com/p/<code>/, "
+                       "https://www.threads.com/@<user>/post/<code>, https://www.pinterest.com/pin/<id>/ or https://x.com/<user>/status/<id>")
 
 
 def _host(url: str) -> str:
